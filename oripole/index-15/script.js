@@ -9,6 +9,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* 1b. Desktop Hover Dropdown + Direct Page Click */
+  document.querySelectorAll(".op-header .nav-item.dropdown, .navbar .nav-item.dropdown").forEach((item) => {
+    const toggleLink = item.querySelector(".nav-link.dropdown-toggle");
+    const targetUrl = toggleLink?.getAttribute("data-page-href") || toggleLink?.getAttribute("href");
+
+    item.addEventListener("mouseenter", () => {
+      if (window.innerWidth >= 992 && toggleLink && typeof bootstrap !== "undefined") {
+        bootstrap.Dropdown.getOrCreateInstance(toggleLink).show();
+      }
+    });
+
+    item.addEventListener("mouseleave", () => {
+      if (window.innerWidth >= 992 && toggleLink && typeof bootstrap !== "undefined") {
+        bootstrap.Dropdown.getOrCreateInstance(toggleLink).hide();
+      }
+    });
+
+    toggleLink?.addEventListener("click", (e) => {
+      const currentPage = window.location.pathname.split("/").pop() || "index.html";
+      if (targetUrl && targetUrl !== "#" && currentPage !== targetUrl) {
+        e.preventDefault();
+        window.location.href = targetUrl;
+      }
+    });
+  });
+
   /* 2. Pricing Monthly / Yearly Switcher */
   const billingBtns = document.querySelectorAll(".toggle-btn");
   const priceAmounts = document.querySelectorAll(".price-amount");
@@ -21,7 +47,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const cycle = btn.dataset.billing; // "monthly" or "yearly"
       priceAmounts.forEach((el) => {
-        el.textContent = el.dataset[cycle];
+        if (el.dataset[cycle] !== undefined) {
+          el.textContent = el.dataset[cycle];
+        }
       });
       pricePeriods.forEach((el) => {
         el.textContent = cycle === "yearly" ? "/month (billed yearly)" : "/month";
@@ -85,9 +113,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const item = testimonials[index];
     if (!item || !tImg) return;
     tImg.src = item.img;
-    tQuote.textContent = item.quote;
-    tName.textContent = item.name;
-    tRole.textContent = item.role;
+    if (tQuote) tQuote.textContent = item.quote;
+    if (tName) tName.textContent = item.name;
+    if (tRole) tRole.textContent = item.role;
 
     document.querySelectorAll(".dot-btn").forEach((dot, idx) => {
       dot.classList.toggle("active", idx === index);
@@ -184,14 +212,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchResults = document.getElementById("searchResults");
 
   const searchableItems = [
-    { label: "AI Workflow Automation & Support", href: "#services" },
-    { label: "About Oripole — AI & Digital Systems", href: "#about" },
+    { label: "Our Services — What We Do & How We Work", href: "services.html#core-services" },
+    { label: "About Oripole — Consulting Approach & Team", href: "about.html#about-oripole" },
     { label: "What We Do — Smart AI & Software Solutions", href: "#process" },
-    { label: "Our Products (School, Hospital, POS, Real Estate)", href: "#projects" },
+    { label: "Our Projects — Selected Work & Track Record", href: "projects.html#projects-showcase" },
     { label: "Flexible Plans (Starter, Growth, Enterprise)", href: "#pricing" },
     { label: "Client Reviews & Ratings", href: "#testimonials" },
     { label: "Core Engineering & Automation Team", href: "#team" },
-    { label: "Latest AI & Engineering Blogs", href: "#blog" }
+    { label: "Blog — Latest AI & Engineering Insights", href: "blog.html#blog-posts" },
+    { label: "Contact Us — Get In Touch & Inquiry", href: "contact.html#contact-form-section" }
   ];
 
   function renderSearch(query = "") {
