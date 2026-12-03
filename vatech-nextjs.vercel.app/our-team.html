@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team — Oripole | Expert Software, AI &amp; Automation Engineers</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero / Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.92) 0%, rgba(7, 11, 20, 0.74) 55%, rgba(7, 11, 20, 0.45) 100%),
+                  url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 190px 0 120px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner::before,
+    .op-banner::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 110px;
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.65), rgba(0, 85, 255, 0.35));
+      transform: skewX(-28deg);
+      pointer-events: none;
+    }
+
+    .op-banner::before {
+      top: 28px;
+      left: -60px;
+    }
+
+    .op-banner::after {
+      bottom: -15px;
+      right: 4%;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    .op-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .op-quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .op-quick-pill:hover {
+      background: var(--oripole-blue);
+      border-color: var(--oripole-blue);
+      color: #ffffff;
+    }
+
+    /* Section Eyebrow */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    /* Team Cards */
+    .op-team-section {
+      padding: 110px 0;
+      background-color: #ffffff;
+    }
+
+    .op-member-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .op-member-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 42px rgba(0, 85, 255, 0.13);
+    }
+
+    .op-member-photo-wrap {
+      position: relative;
+      height: 330px;
+      overflow: hidden;
+      background: var(--oripole-surface);
+    }
+
+    .op-member-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .op-member-role-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(9, 13, 22, 0.88);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .op-member-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-member-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--oripole-text);
+      margin: 0 0 4px;
+    }
+
+    .op-member-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--oripole-blue);
+      margin-bottom: 12px;
+    }
+
+    .op-member-bio {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--oripole-muted);
+      margin-bottom: 16px;
+    }
+
+    .op-skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .op-skill-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--oripole-text);
+      background: var(--oripole-surface);
+      border: 1px solid var(--oripole-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .op-member-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--oripole-border);
+      gap: 10px;
+    }
+
+    .op-member-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .op-member-links a {
+      color: var(--oripole-blue);
+    }
+
+    .op-member-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Pods & Collaboration Section */
+    .op-pods-section {
+      padding: 110px 0;
+      background-color: var(--oripole-surface);
+    }
+
+    .op-pod-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 14px;
+      padding: 26px;
+      height: 100%;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .op-pod-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 85, 255, 0.09);
+    }
+
+    .op-pod-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .op-stat-box {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      height: 100%;
+    }
+
+    .op-stat-box strong {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--oripole-blue);
+      line-height: 1.15;
+    }
+
+    .op-stat-box span {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--oripole-muted);
+      margin-top: 6px;
+    }
+
+    .btn-op-mint {
+      background-color: #16b981;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border-radius: 6px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-op-mint:hover {
+      background-color: #109668;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* FAQ Accordion (Matching about.html) */
+    .op-faq-section {
+      padding: 110px 0;
+      background-color: #ffffff;
+    }
+
+    .op-faq-collage {
+      position: relative;
+      min-height: 410px;
+    }
+
+    .op-faq-img-back {
+      width: 74%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 6px;
+      border-right: 5px solid #e11d48;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .op-faq-img-front {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 62%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+    }
+
+    .op-accordion .accordion-item {
+      border: 1px solid var(--oripole-border);
+      border-radius: 8px !important;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    .op-accordion .accordion-button {
+      background: #ffffff;
+      color: var(--oripole-text);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 18px 20px;
+      box-shadow: none !important;
+    }
+
+    .op-accordion .accordion-button::after {
+      content: "+";
+      background-image: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background-color: #16b981;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: none !important;
+    }
+
+    .op-accordion .accordion-button:not(.collapsed)::after {
+      content: "−";
+    }
+
+    .op-accordion .accordion-body {
+      color: var(--oripole-muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+      padding: 0 20px 18px;
+    }
+
+    @media (max-width: 767px) {
+      .op-member-photo-wrap {
+        height: 290px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="Oripole Home">
+        <img src="img/Logo Oripole.png" alt="Oripole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos">Restaurant POS</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+05564896448" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>(+055) 6489 6448</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <h1>Our Team</h1>
+        <ul class="op-breadcrumb">
+          <li><a href="./">Home</a></li>
+          <li>&gt;</li>
+          <li><a href="about">Company</a></li>
+          <li>&gt;</li>
+          <li><span>Our Team</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 1: Meet Our Expert Team Members -->
+    <section class="op-team-section" id="team-members">
+      <div class="container">
+        <div class="row align-items-end mb-5 g-4">
+          <div class="col-lg-7">
+            <div class="op-eyebrow">Our Team</div>
+            <h2 class="op-section-title mb-0">Meet Our Expert Team Members</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="text-muted mb-0" style="line-height: 1.7;">
+              Our team is composed of dedicated professionals with diverse expertise and a shared passion for excellence.
+              Each member brings unique strengths to the table, ensuring we deliver high-quality results across every project.
+              From strategic thinkers and creative designers to technical experts and operations specialists, we work
+              collaboratively to drive innovation, solve complex challenges, and exceed client expectations.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Member 1 -->
+          <div class="col-lg-6 col-xl-3">
+            <article class="op-member-card">
+              <div class="op-member-photo-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
+                  alt="Sanjay Sirohi — Senior Manager"
+                />
+                <span class="op-member-role-badge">Operations &amp; Delivery</span>
+              </div>
+              <div class="op-member-body">
+                <div>
+                  <h3 class="op-member-name">Sanjay Sirohi</h3>
+                  <div class="op-member-title">Senior Manager</div>
+                  <p class="op-member-bio">
+                    Leads project governance, client coordination, milestone planning, and cross-functional delivery across
+                    custom software, web platforms, and business automation engagements.
+                  </p>
+                  <div class="op-skill-tags">
+                    <span class="op-skill-tag">Project Delivery</span>
+                    <span class="op-skill-tag">Client Strategy</span>
+                    <span class="op-skill-tag">Operations</span>
+                  </div>
+                </div>
+                <div class="op-member-actions">
+                  <div class="op-member-links">
+                    <a href="mailto:contact@oripole.com?subject=Inquiry%20for%20Sanjay%20Sirohi">Email</a>
+                    <a href="https://wa.me/917292001010?text=Hello%20Sanjay%20Sirohi%2C%20I%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                  <a href="contact" class="small fw-bold text-dark">Connect →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="col-lg-6 col-xl-3">
+            <article class="op-member-card">
+              <div class="op-member-photo-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                  alt="Mamta Singh — Business Analyst"
+                />
+                <span class="op-member-role-badge">Requirements &amp; Workflows</span>
+              </div>
+              <div class="op-member-body">
+                <div>
+                  <h3 class="op-member-name">Mamta Singh</h3>
+                  <div class="op-member-title">Business Analyst</div>
+                  <p class="op-member-bio">
+                    Translates complex business goals into clear functional specifications, workflow maps, user journeys,
+                    and measurable automation requirements before engineering sprints begin.
+                  </p>
+                  <div class="op-skill-tags">
+                    <span class="op-skill-tag">Process Mapping</span>
+                    <span class="op-skill-tag">BRD / SRS</span>
+                    <span class="op-skill-tag">AI Workflows</span>
+                  </div>
+                </div>
+                <div class="op-member-actions">
+                  <div class="op-member-links">
+                    <a href="mailto:contact@oripole.com?subject=Inquiry%20for%20Mamta%20Singh">Email</a>
+                    <a href="https://wa.me/917292001010?text=Hello%20Mamta%20Singh%2C%20I%20would%20like%20to%20discuss%20project%20requirements." target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                  <a href="contact" class="small fw-bold text-dark">Connect →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="col-lg-6 col-xl-3">
+            <article class="op-member-card">
+              <div class="op-member-photo-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80"
+                  alt="Vijay Shukla — Software Developer"
+                />
+                <span class="op-member-role-badge">Software &amp; APIs</span>
+              </div>
+              <div class="op-member-body">
+                <div>
+                  <h3 class="op-member-name">Vijay Shukla</h3>
+                  <div class="op-member-title">Software Developer</div>
+                  <p class="op-member-bio">
+                    Builds reliable application modules, backend services, database integrations, and automated business
+                    utilities with clean code, unit testing, and maintainable architecture.
+                  </p>
+                  <div class="op-skill-tags">
+                    <span class="op-skill-tag">Backend &amp; APIs</span>
+                    <span class="op-skill-tag">Databases</span>
+                    <span class="op-skill-tag">Automation</span>
+                  </div>
+                </div>
+                <div class="op-member-actions">
+                  <div class="op-member-links">
+                    <a href="mailto:contact@oripole.com?subject=Inquiry%20for%20Vijay%20Shukla">Email</a>
+                    <a href="https://wa.me/917292001010?text=Hello%20Vijay%20Shukla%2C%20I%20would%20like%20to%20connect%20regarding%20software%20development." target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                  <a href="contact" class="small fw-bold text-dark">Connect →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Member 4 -->
+          <div class="col-lg-6 col-xl-3">
+            <article class="op-member-card">
+              <div class="op-member-photo-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+                  alt="Kamal Banoudhia — Team Lead - Full Stack"
+                />
+                <span class="op-member-role-badge">Full-Stack Architecture</span>
+              </div>
+              <div class="op-member-body">
+                <div>
+                  <h3 class="op-member-name">Kamal Banoudhia</h3>
+                  <div class="op-member-title">Team Lead - Full Stack</div>
+                  <p class="op-member-bio">
+                    Guides end-to-end full-stack engineering, frontend and backend system design, code reviews, API
+                    reliability, and production deployments for scalable web and enterprise apps.
+                  </p>
+                  <div class="op-skill-tags">
+                    <span class="op-skill-tag">Full-Stack Lead</span>
+                    <span class="op-skill-tag">System Design</span>
+                    <span class="op-skill-tag">Deployments</span>
+                  </div>
+                </div>
+                <div class="op-member-actions">
+                  <div class="op-member-links">
+                    <a href="mailto:contact@oripole.com?subject=Inquiry%20for%20Kamal%20Banoudhia">Email</a>
+                    <a href="https://wa.me/917292001010?text=Hello%20Kamal%20Banoudhia%2C%20I%20would%20like%20to%20discuss%20full-stack%20architecture." target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                  <a href="contact" class="small fw-bold text-dark">Connect →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: How Our Teams Work Together -->
+    <section class="op-pods-section" id="team-workflow">
+      <div class="container">
+        <div class="row align-items-end mb-4 g-4">
+          <div class="col-lg-7">
+            <div class="op-eyebrow">Collaborative Execution</div>
+            <h2 class="op-section-title mb-0">How Our Specialists Deliver<br />End-to-End Business Solutions</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="text-muted mb-0" style="line-height: 1.7;">
+              We build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems
+              designed to solve real business challenges—combining domain analysis, full-stack engineering, and
+              structured quality assurance.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="op-pod-card">
+              <span class="op-pod-num">01</span>
+              <h3 class="h5 fw-bold mb-2">Discovery &amp; Solution Mapping</h3>
+              <p class="text-muted small mb-0" style="line-height: 1.7;">
+                Business analysts and delivery leads audit existing workflows, identify manual bottlenecks, and define
+                clear milestones, timelines, and technical scope before development starts.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="op-pod-card">
+              <span class="op-pod-num">02</span>
+              <h3 class="h5 fw-bold mb-2">Full-Stack &amp; AI Engineering</h3>
+              <p class="text-muted small mb-0" style="line-height: 1.7;">
+                Full-stack leads and software developers engineer responsive web apps, mobile interfaces, backend APIs,
+                databases, and AI automation workflows built for speed and security.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="op-pod-card">
+              <span class="op-pod-num">03</span>
+              <h3 class="h5 fw-bold mb-2">QA Verification &amp; Ongoing Care</h3>
+              <p class="text-muted small mb-0" style="line-height: 1.7;">
+                Every feature goes through functional and regression checks prior to release, followed by reliable
+                post-launch support, optimization, and feature scaling as your business grows.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="op-stat-box">
+              <strong>4+ Core Leads</strong>
+              <span>Management, BA, Dev &amp; Full-Stack</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="op-stat-box">
+              <strong>AI + Web + App</strong>
+              <span>Unified Automation &amp; Software</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="op-stat-box">
+              <strong>Agile Sprints</strong>
+              <span>Transparent Demos &amp; Updates</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="op-stat-box">
+              <strong>Noida &amp; NCR</strong>
+              <span>On-Site &amp; Remote Collaboration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a href="contact" class="btn-op-mint">
+            Schedule a Consultation
+            <span>&gt;</span>
+          </a>
+          <a href="career" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+            Join Our Team →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Team & Engagement FAQs -->
+    <section class="op-faq-section" id="faq-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="op-faq-collage">
+              <img
+                class="op-faq-img-back"
+                src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80"
+                alt="Engineering team collaborating on software architecture"
+              />
+              <img
+                class="op-faq-img-front"
+                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
+                alt="Product planning and client review session"
+              />
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="op-eyebrow">Team &amp; Process FAQ</div>
+            <h2 class="op-section-title mb-4">Questions About Working<br />With Our Engineering Team</h2>
+
+            <div class="accordion op-accordion" id="teamFaqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tFaqOne" aria-expanded="true">
+                    How do clients communicate with the team during a project?
+                  </button>
+                </h3>
+                <div id="tFaqOne" class="accordion-collapse collapse show" data-bs-parent="#teamFaqAccordion">
+                  <div class="accordion-body">
+                    Clients receive direct visibility into sprint milestones, regular walkthroughs, and fast response
+                    channels via email, phone, and WhatsApp so requirements and updates stay clear at every step.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tFaqTwo" aria-expanded="false">
+                    Can the team build both custom software and AI automation together?
+                  </button>
+                </h3>
+                <div id="tFaqTwo" class="accordion-collapse collapse" data-bs-parent="#teamFaqAccordion">
+                  <div class="accordion-body">
+                    Yes. Our analysts, developers, and full-stack leads design web platforms, mobile apps, and backend
+                    systems alongside AI workflows and business process automation so everything works as one cohesive system.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tFaqThree" aria-expanded="false">
+                    Are open roles available for developers, analysts, and designers?
+                  </button>
+                </h3>
+                <div id="tFaqThree" class="accordion-collapse collapse" data-bs-parent="#teamFaqAccordion">
+                  <div class="accordion-body">
+                    We regularly look for problem-solvers across software engineering, full-stack development, business
+                    analysis, and UI/automation roles. Visit our Career page or reach out with your portfolio.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Exact same as index.html) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="Oripole Home">
+          <img src="img/Logo Oripole.png" alt="Oripole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>AI-powered automation, custom software, web &amp; mobile systems, and business workflow solutions built for clarity, reliability, and scale.</p>
+        <div class="social-row">
+          <a href="#footer" aria-label="Facebook">f</a>
+          <a href="#footer" aria-label="Twitter">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+          <a href="#footer" aria-label="Pinterest">𝒫</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="about">Company</a></li>
+          <li><a href="services">Our Services</a></li>
+          <li><a href="projects">Our Products</a></li>
+          <li><a href="blog">Our Blog</a></li>
+          <li><a href="contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Link</h4>
+        <ul>
+          <li><a href="services">How It Works</a></li>
+          <li><a href="our-team">Expert Team</a></li>
+          <li><a href="portfolio">Testimonials</a></li>
+          <li><a href="faqs">Common FAQs</a></li>
+          <li><a href="packages">Pricing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>(+055) 6489 6448</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>contact@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Noida, Uttar Pradesh, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright © Oripole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a> &nbsp;|&nbsp;
+          Mon - Sat: 8 am - 5 pm
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search team members, services, products, AI..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown Click Toggle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Portfolio — OriPole</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.93) 0%, rgba(7, 11, 20, 0.76) 55%, rgba(7, 11, 20, 0.45) 100%),
+                  url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 185px 0 115px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    /* Section Headings */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oripole-text);
+    }
+
+    .op-section {
+      padding: 90px 0;
+    }
+
+    .op-section-alt {
+      background-color: var(--oripole-surface);
+    }
+
+    /* Filter Pills */
+    .op-filter-btn {
+      border: 1px solid var(--oripole-border);
+      background: #ffffff;
+      color: var(--oripole-text);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .op-filter-btn:hover,
+    .op-filter-btn.active {
+      background: var(--oripole-blue);
+      border-color: var(--oripole-blue);
+      color: #ffffff;
+    }
+
+    /* Portfolio Cards */
+    .op-portfolio-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .op-portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 85, 255, 0.11);
+      border-color: rgba(0, 85, 255, 0.35);
+    }
+
+    .op-portfolio-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--oripole-surface);
+    }
+
+    .op-portfolio-body {
+      padding: 20px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-portfolio-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .op-portfolio-card h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--oripole-text);
+    }
+
+    .op-portfolio-card p {
+      font-size: 13.8px;
+      color: var(--oripole-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .op-stack-strip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--oripole-text);
+      padding-top: 10px;
+      border-top: 1px dashed #e5e9f0;
+    }
+
+    .op-cta-banner {
+      background: var(--oripole-dark);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 36px 32px;
+    }
+
+    .op-cta-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+        <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos">Restaurant POS</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+911204567890" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>+91 120 456 7890</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <div class="op-eyebrow text-white">10+ Years of Engineering Experience</div>
+        <h1>Our Portfolio</h1>
+        <ul class="op-breadcrumb">
+          <li><a href="./">Home</a></li>
+          <li>&gt;</li>
+          <li><span>Portfolio</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience Intro + Filterable Portfolio Showcase -->
+    <section class="op-section" id="portfolio-showcase">
+      <div class="container">
+        <div class="row align-items-end mb-4 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Selected Work</div>
+            <h2 class="op-section-title mb-2">Websites, Enterprise Software &amp; Mobile Applications</h2>
+            <p class="text-muted mb-0">
+              With over a decade of hands-on software design and engineering across web stacks, CMS &amp; e-commerce platforms, REST/third-party APIs, relational databases, and mobile apps, OriPole builds practical digital solutions tailored to real business needs.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Start a Project →</a>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="d-flex flex-wrap gap-2 mb-5" id="portfolioFilters" role="group" aria-label="Filter portfolio items">
+          <button type="button" class="op-filter-btn active" data-filter="all">All Work (21)</button>
+          <button type="button" class="op-filter-btn" data-filter="web">Websites &amp; Portals (9)</button>
+          <button type="button" class="op-filter-btn" data-filter="enterprise">Management &amp; CRM Systems (6)</button>
+          <button type="button" class="op-filter-btn" data-filter="mobile">Mobile &amp; Consumer Apps (6)</button>
+        </div>
+
+        <div class="row g-4" id="portfolioGrid">
+          <!-- 1. Restaurant Website -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restaurant website showcase" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Restaurant Website</h3>
+                  <p>Interactive digital menu presentation, location map, special highlights, and mobile-first customer inquiry flow.</p>
+                </div>
+                <div class="op-stack-strip">HTML5 • CSS3 • JavaScript • Responsive UI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Website Development -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Corporate website development" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Corporate Website Development</h3>
+                  <p>Fast, structured business websites with clear service architecture, lead forms, and easy content updates.</p>
+                </div>
+                <div class="op-stack-strip">PHP • WordPress • HTML5 • CSS3</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Scale Finance -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80" alt="Scale Finance financial portal" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Scale Finance</h3>
+                  <p>Clean advisory and financial service web platform designed for credibility, structured service breakdown, and client inquiries.</p>
+                </div>
+                <div class="op-stack-strip">Web Architecture • Lead Forms • Responsive UI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Dr. Wisnicki -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Dr. Wisnicki healthcare web presence" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Dr. Wisnicki</h3>
+                  <p>Patient-friendly specialist practice website featuring profile information, care focus areas, and appointment contact details.</p>
+                </div>
+                <div class="op-stack-strip">Healthcare UI • Mobile-First • SEO Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Peer To Peer Services -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Peer to Peer Services platform" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Peer To Peer Services</h3>
+                  <p>Service connection platform enabling users to discover, compare, and request direct peer-to-peer offerings smoothly.</p>
+                </div>
+                <div class="op-stack-strip">Dynamic Web • Database Driven • User Workflows</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Sean and Frank -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Sean and Frank brand portal" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Sean and Frank</h3>
+                  <p>Distinctive brand-focused web experience crafted with clear storytelling, modern layout rhythm, and direct contact paths.</p>
+                </div>
+                <div class="op-stack-strip">Custom Frontend • Brand Identity • Responsive</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Restaurant Table Booking Website -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="Restaurant table booking website" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Restaurant Table Booking Website</h3>
+                  <p>Reservation-focused dining site allowing guests to check seating details, timings, and submit booking requests effortlessly.</p>
+                </div>
+                <div class="op-stack-strip">Booking Flow • PHP / MySQL • Responsive UI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. IT Training Company Website -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="IT training company website" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>IT Training Company Website</h3>
+                  <p>Course catalog, batch details, syllabus highlights, and student/corporate inquiry capture for technical training programs.</p>
+                </div>
+                <div class="op-stack-strip">Course Portal • Lead Capture • Modern UI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Engineering School & School Bus Service Websites -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Engineering school and transport web portals" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Websites &amp; Portals</span>
+                  <h3>Engineering School &amp; School Bus Websites</h3>
+                  <p>Academic department &amp; admission portals alongside parent-focused school transport route and schedule web interfaces.</p>
+                </div>
+                <div class="op-stack-strip">Institutional Web • Route Info • CMS</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Hospital Management System -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="enterprise">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Hospital management system dashboard" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Management &amp; CRM</span>
+                  <h3>Hospital Management System</h3>
+                  <p>Structured clinical and administrative workflows covering patient records, appointments, billing, and department coordination.</p>
+                </div>
+                <div class="op-stack-strip">RDBMS • Role-Based Access • Admin Panel</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. Hotel Management System -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="enterprise">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Hotel management system operations" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Management &amp; CRM</span>
+                  <h3>Hotel Management System</h3>
+                  <p>Room availability, guest check-in/out records, tariff tracking, and front-desk operations streamlined in one system.</p>
+                </div>
+                <div class="op-stack-strip">Booking &amp; Front-Desk • MySQL • Reporting</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. Inventory Management System -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="enterprise">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Inventory management and warehouse tracking" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Management &amp; CRM</span>
+                  <h3>Inventory Management System</h3>
+                  <p>Real-time stock tracking, inward/outward movement logs, low-stock visibility, and supplier/item summaries.</p>
+                </div>
+                <div class="op-stack-strip">Stock Ledger • Reports • Database Backed</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13. School Management System -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="enterprise">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="School management system platform" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Management &amp; CRM</span>
+                  <h3>School Management System</h3>
+                  <p>Centralized student profiles, class &amp; attendance management, fee records, and institutional administration tools.</p>
+                </div>
+                <div class="op-stack-strip">Academic &amp; Admin • Web Software • MySQL</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 14. Project Manager ECRM -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="enterprise">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Project Manager ECRM workflow software" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Management &amp; CRM</span>
+                  <h3>Project Manager ECRM</h3>
+                  <p>Enterprise CRM and project tracking workspace to manage client interactions, deliverables, milestones, and team tasks.</p>
+                </div>
+                <div class="op-stack-strip">CRM + Task Tracking • APIs • Dashboards</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 15. Restaurant POS & Software Development -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="enterprise">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Restaurant POS and billing system" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Management &amp; CRM</span>
+                  <h3>Restaurant POS &amp; Custom Software</h3>
+                  <p>Fast order billing, kitchen/counter workflow support, and custom software modules built for high-throughput operations.</p>
+                </div>
+                <div class="op-stack-strip">POS Billing • Custom Software • APIs</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 16. Shopping App & Shopping Platform -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="mobile">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=900&q=80" alt="Shopping app and e-commerce storefront" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Mobile &amp; Consumer Apps</span>
+                  <h3>Shopping App &amp; E-Commerce</h3>
+                  <p>Product catalogs, category browsing, cart/order flows, and mobile shopping experiences designed for repeat buyers.</p>
+                </div>
+                <div class="op-stack-strip">Mobile App • E-Commerce • Payment/API Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 17. Easy Real Estate App -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="mobile">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Easy Real Estate property app" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Mobile &amp; Consumer Apps</span>
+                  <h3>Easy Real Estate App</h3>
+                  <p>Property listing discovery, location &amp; detail views, and direct inquiry workflows for buyers, agents, and builders.</p>
+                </div>
+                <div class="op-stack-strip">Android / Mobile • Listings • Search &amp; Filter</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 18. Photo Collage APP -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="mobile">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="Photo collage mobile app" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Mobile &amp; Consumer Apps</span>
+                  <h3>Photo Collage App</h3>
+                  <p>Creative mobile utility allowing users to arrange photos into layouts, customize frames, and share snapshots easily.</p>
+                </div>
+                <div class="op-stack-strip">Mobile UI • Media Handling • Fast Rendering</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 19. Social App -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="mobile">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80" alt="Social networking mobile application" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Mobile &amp; Consumer Apps</span>
+                  <h3>Social App</h3>
+                  <p>Community and social interaction app supporting profiles, posts/feeds, engagement actions, and real-time updates.</p>
+                </div>
+                <div class="op-stack-strip">Mobile &amp; APIs • Real-Time Feeds • Profiles</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 20. Fun Drive -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="mobile">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="Fun Drive entertainment and media app" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Mobile &amp; Consumer Apps</span>
+                  <h3>Fun Drive</h3>
+                  <p>Engaging mobile entertainment and media experience built for smooth playback, quick navigation, and everyday use.</p>
+                </div>
+                <div class="op-stack-strip">Mobile App • Media UX • Cloud Backend</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 21. Android Development -->
+          <div class="col-lg-4 col-md-6 portfolio-item" data-category="mobile">
+            <div class="op-portfolio-card">
+              <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80" alt="Custom Android application development" class="op-portfolio-img" />
+              <div class="op-portfolio-body">
+                <div>
+                  <span class="op-portfolio-cat">Mobile &amp; Consumer Apps</span>
+                  <h3>Android Development</h3>
+                  <p>Custom Android applications connected to backend APIs for business tools, bookings, catalogs, and customer engagement.</p>
+                </div>
+                <div class="op-stack-strip">Android • REST APIs • Mobile Engineering</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="op-section op-section-alt pt-0">
+      <div class="container">
+        <div class="op-cta-banner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <div class="op-eyebrow text-info">Build With OriPole</div>
+              <h2 class="h3 fw-bold mb-2 text-white">Have a Website, App, or Software Idea in Mind?</h2>
+              <p class="mb-3" style="color: rgba(255,255,255,0.82);">
+                Connect with OriPole to plan your architecture, timeline, and budget—whether you need a business website, management system, or mobile app.
+              </p>
+              <a href="contact" class="btn btn-primary rounded-pill px-4 py-3 fw-semibold">Get a Free Quote →</a>
+            </div>
+            <div class="col-lg-6">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
+                alt="OriPole engineering team collaborating on software projects"
+                class="op-cta-img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same structure as index.html, OriPole branding) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>hello@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 120 456 7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search OriPole portfolio, projects, services..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown & Filter Handlers -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+
+      var filterButtons = document.querySelectorAll("#portfolioFilters .op-filter-btn");
+      var items = document.querySelectorAll("#portfolioGrid .portfolio-item");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var filter = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+
+          items.forEach(function (item) {
+            var cat = item.getAttribute("data-category");
+            if (filter === "all" || cat === filter) {
+              item.style.display = "";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

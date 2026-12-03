@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# 1. Agar URL mein .html likha ho toh clean URL par redirect karein (e.g. /contact.html -> /contact)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 2. index.html ko root folder URL par redirect karein
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index(?:\.html)?[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 3. Clean URL (/contact) ke peeche silently contact.html serve karein
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
