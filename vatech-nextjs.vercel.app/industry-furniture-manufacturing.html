@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furniture Manufacturing Industry — OriPole</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.8) 55%, rgba(7, 11, 20, 0.48) 100%),
+                  url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 185px 0 115px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-hero-lead {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    /* Hero Quick Pillars Card */
+    .op-hero-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .op-hero-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* Section Headings */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oripole-text);
+    }
+
+    .op-section {
+      padding: 90px 0;
+    }
+
+    .op-section-alt {
+      background-color: var(--oripole-surface);
+    }
+
+    /* Feature Visuals & Cards */
+    .op-feature-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+      display: block;
+    }
+
+    .op-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .op-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 85, 255, 0.1);
+      border-color: rgba(0, 85, 255, 0.35);
+    }
+
+    .op-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .op-quote-box {
+      border-left: 4px solid var(--oripole-blue);
+      background: #ffffff;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .op-callout-banner {
+      background: var(--oripole-dark);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(0, 85, 255, 0.06);
+      color: var(--oripole-blue);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+        <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos-software">Restaurant POS Software</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+911204567890" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>+91 120 456 7890</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="op-eyebrow text-white">Industry 4.0 Standard</div>
+            <h1>Smart MES &amp; ERP Solutions for Furniture Manufacturers</h1>
+            <p class="op-hero-lead">
+              Integrate CAD/CAM processes, automate dynamic custom BOMs, optimize nested cutting patterns, and orchestrate shop floor operations in real-time with our all-in-one manufacturing software platform.
+            </p>
+            <a href="#core-capabilities" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold">Explore Manufacturing Suite →</a>
+            <ul class="op-breadcrumb">
+              <li><a href="./">Home</a></li>
+              <li>&gt;</li>
+              <li><a href="industries">Industries</a></li>
+              <li>&gt;</li>
+              <li><span>Furniture Manufacturing</span></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="op-hero-card">
+              <div class="op-hero-item">
+                <div class="fw-bold text-info">Dynamic CPQ</div>
+                <div class="text-light opacity-75">Parametric configuration engine.</div>
+              </div>
+              <div class="op-hero-item">
+                <div class="fw-bold text-info">CAM Nesting</div>
+                <div class="text-light opacity-75">95% automated material yield.</div>
+              </div>
+              <div class="op-hero-item">
+                <div class="fw-bold text-info">Shop Floor</div>
+                <div class="text-light opacity-75">Real-time RFID/Barcode tracking.</div>
+              </div>
+              <div class="op-hero-item mb-0">
+                <div class="fw-bold text-info">ERP Sync</div>
+                <div class="text-light opacity-75">BOM, Inventory &amp; Financial link.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Digital Transformation & 4 Pillars -->
+    <section class="op-section op-section-alt" id="digital-transformation">
+      <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+          <div class="col-lg-6">
+            <div class="op-eyebrow">Digital Transformation</div>
+            <h2 class="op-section-title mb-3">Bridging Design-to-Machine Gap in Modern Woodworking</h2>
+            <p class="text-muted mb-3" style="line-height: 1.75;">
+              In custom cabinetry, architectural millwork, and volume furniture manufacturing, the traditional gap between design rendering and physical machinery output is a costly bottleneck. Errors in multi-material Bill of Materials (BOM), wood grain directions, and board edge-banding layouts cause material waste and missed delivery windows.
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.75;">
+              OriPole’s furniture manufacturing software pulls direct CAD data (SolidWorks, IMOS, TopSolid) straight to our dynamic MES core to generate ready-to-cut CNC nesting files, edge-banding instructions, and assembly schedules with a single click.
+            </p>
+            <blockquote class="op-quote-box mb-0 small text-dark fst-italic">
+              "By unifying engineering data directly with our CNC machine commands and real-time inventory levels, we slashed engineering layout times by 70%."
+            </blockquote>
+          </div>
+
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1100&q=80"
+              alt="Industrial manufacturing and automated woodworking production operations"
+              class="op-feature-img"
+            />
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">CAD/CAM</span>
+                  <p class="text-muted small mb-0">Bi-directional integration for direct dynamic machine setups.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">Nesting</span>
+                  <p class="text-muted small mb-0">Algorithmic scrap reduction for panel saws &amp; flatbed CNC.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">Real-Time</span>
+                  <p class="text-muted small mb-0">WIP stage monitoring from raw board processing to packing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">CPQ Engine</span>
+                  <p class="text-muted small mb-0">Rule-based pricing for custom configurations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="op-callout-banner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <h3 class="h4 fw-bold text-white mb-2">Looking to eliminate manual CNC programming and reduce material waste by 35%?</h3>
+              <p class="mb-0 small" style="color: rgba(255,255,255,0.82); line-height: 1.7;">
+                Empower your custom estimators, designers, and production floor managers with an integrated platform.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Book Architecture Review →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Strategic Architecture -->
+    <section class="op-section" id="strategic-architecture">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Strategic Architecture</div>
+            <h2 class="op-section-title mb-2">The Unified Operations Backbone Designed Exclusively For Furniture Enterprises</h2>
+            <p class="text-muted mb-0">
+              Break free from fragmented systems by unifying design data, resource allocation, machine tooling commands, and shipping workflows.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">1</span>
+                  <h3 class="h5 fw-bold mb-2">CAD-to-CAM Dynamic Translator</h3>
+                  <p class="text-muted small mb-0">
+                    Our native importer reads solid model assemblies and automatically processes parts into dynamic nests. Grain matching rules, grain vector guidelines, panel thickness values, and material types are parsed instantly without manual mapping.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h5 fw-bold mb-2">Dynamic Multi-Level BOM Generation</h3>
+                  <p class="text-muted small mb-0">
+                    Every minor dimensional tweak (e.g. shortening a cabinet shelf by 50mm) instantly dynamically scales raw material values, hardware SKU lists, processing times, and edging meters within your ERP.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h5 fw-bold mb-2">Adaptive Machining Strategy</h3>
+                  <p class="text-muted small mb-0">
+                    Deliver optimized cutting plans, assembly path plans, and barcode labels directly to multi-axis wood routers, edgebanders, and flatbed saws from a single data source.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Empower Your Entire Ecosystem -->
+    <section class="op-section op-section-alt" id="ecosystem">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Empower Your Entire Ecosystem</div>
+            <h2 class="op-section-title mb-2">Built for Every Furniture Production Model</h2>
+            <p class="text-muted mb-0">
+              From one-off architectural millwork to high-volume modular kitchens and contract roll-outs.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h6 fw-bold mb-2">Architectural Millwork</h3>
+                  <p class="text-muted small mb-0">
+                    Handle unique one-off sub-assemblies with identical speed and accuracy as series modules.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h6 fw-bold mb-2">Ready-to-Assemble (RTA)</h3>
+                  <p class="text-muted small mb-0">
+                    Generate sequential step-by-step digital assembly diagrams and dynamic nested carton packing lists.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h6 fw-bold mb-2">Modular Kitchen Units</h3>
+                  <p class="text-muted small mb-0">
+                    Rule-based validation of hinge placement coordinates, shelf-support drills, and pull-out hardware channels.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h6 fw-bold mb-2">Contract Furniture</h3>
+                  <p class="text-muted small mb-0">
+                    Manage massive volume variants, complex material combinations (wood, metal, fabric) and scheduled roll-outs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Core Platform Capabilities -->
+    <section class="op-section" id="core-capabilities">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Core Platform Capabilities</div>
+            <h2 class="op-section-title mb-2">Engineered to Handle Every Step of Furniture Production</h2>
+            <p class="text-muted mb-0">
+              A comprehensive system built with woodworking algorithms at its foundation.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h5 fw-bold mb-2">Parametric Configuration Engine</h3>
+                  <p class="text-muted small mb-0">
+                    Direct integration into sales configurators (CPQ). Modify width, depth, hardware preferences, and panel materials. Watch prices and manufacturing G-code recalculate dynamically.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h5 fw-bold mb-2">True-Shape CAD Nesting</h3>
+                  <p class="text-muted small mb-0">
+                    Advanced algorithms group shapes based on grain orientation, panel thickness, and edge band allowance. Extract up to 15% more parts from plywood, MDF, or MFC sheets.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h5 fw-bold mb-2">Lumber &amp; Grain Traceability</h3>
+                  <p class="text-muted small mb-0">
+                    Ensure precise material match logic across drawer fronts, continuous doors, and dynamic wood-grain configurations. Tracks species, grades, moisture, and dimensional stocks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h5 fw-bold mb-2">Multi-tier BOM Explosion</h3>
+                  <p class="text-muted small mb-0">
+                    Instantly break custom furniture items down into raw component sheets, edge strips, drawer runners, connector screws, packaging carton dimensions, and labor stages.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">05</span>
+                  <h3 class="h5 fw-bold mb-2">Shop Floor HMI Terminals</h3>
+                  <p class="text-muted small mb-0">
+                    Provide operators visual step-by-step instructions. Barcode scanner tracking confirms execution at wood sizing, edge-banding, drilling, assembly, and packaging.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">06</span>
+                  <h3 class="h5 fw-bold mb-2">Hardware Dispatch &amp; Pick Kit</h3>
+                  <p class="text-muted small mb-0">
+                    Organize complete component kits (screws, hinges, dynamic pullouts) synchronized to assembly stations. Reduces hardware staging errors and eliminates component mismatch downtime.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Integration & Services -->
+    <section class="op-section op-section-alt" id="integration-services">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Integration &amp; Services</div>
+            <h2 class="op-section-title mb-2">Seamless Software Deployment to the Shop Floor</h2>
+            <p class="text-muted mb-0">
+              Moving from manual workflows to a smart digital factory with structured implementation and machine connectivity.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Talk to Integration Team →</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h6 fw-bold mb-2">CAD/CAM Integration</h3>
+                  <p class="text-muted small mb-0">
+                    Establish bi-directional flow between your design suites (SolidWorks, AutoCAD, etc.) and our system's core dynamic BOM interpreter.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h6 fw-bold mb-2">CNC Post-Processor Tune</h3>
+                  <p class="text-muted small mb-0">
+                    We build customized post-processors for direct machine code communication. Support for Biesse, Homag, SCM, Felder, and other major tool builders.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h6 fw-bold mb-2">Barcoding &amp; WIP Logistics</h3>
+                  <p class="text-muted small mb-0">
+                    Configure barcode/RFID labeling architectures at sizing saws. Ensures panels have complete processing data details throughout factory routes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h6 fw-bold mb-2">ERP &amp; Legacy Sync</h3>
+                  <p class="text-muted small mb-0">
+                    Bridge our specialized wood manufacturing MES into your existing corporate financial systems, procurement workflows, and ERPs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="op-section" id="faq">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="op-eyebrow">FAQ · Woodworking Software Inquiries</div>
+            <h2 class="op-section-title mb-2">Answers to Common Woodworking Software Inquiries</h2>
+            <p class="text-muted mb-4">
+              Need details about specific capabilities, CAD integrations, or shop floor hardware connections? Explore our FAQ or connect with an application engineer.
+            </p>
+
+            <div class="accordion" id="furniMfgFaqAccordion">
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#mfgFaq1" aria-expanded="true">
+                    Can the software integrate with our existing CNC routers and panel saws?
+                  </button>
+                </h3>
+                <div id="mfgFaq1" class="accordion-collapse collapse show" data-bs-parent="#furniMfgFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes, our software offers native post-processors for all major machine manufacturers, including Homag, Biesse, SCM, Felder, Wood-Her, and general G-code machinery. We generate ready-to-run files directly from design data, eliminating double data entry.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#mfgFaq2">
+                    How does the system calculate dynamic multi-material BOMs for custom furniture?
+                  </button>
+                </h3>
+                <div id="mfgFaq2" class="accordion-collapse collapse" data-bs-parent="#furniMfgFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Parametric rules map dimensions, panel thicknesses, edge-banding profiles, and hardware accessories so any change automatically recalculates sheet counts, linear edging meters, fittings, and operation times.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#mfgFaq3">
+                    Does the software handle nested cutting and grain-direction matching?
+                  </button>
+                </h3>
+                <div id="mfgFaq3" class="accordion-collapse collapse" data-bs-parent="#furniMfgFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. Nesting layouts enforce wood-grain orientation, continuous door/drawer grain matching rules, panel thickness groupings, and kerf allowances before exporting machine paths.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#mfgFaq4">
+                    How is Work-in-Progress (WIP) tracked in multi-station production layouts?
+                  </button>
+                </h3>
+                <div id="mfgFaq4" class="accordion-collapse collapse" data-bs-parent="#furniMfgFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Panels, batches, and kits carry barcode/RFID identifiers scanned at HMI stations across sizing, edge-banding, drilling, assembly, and packing so supervisors see live stage status.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#mfgFaq5">
+                    Can we connect a 3D web configurator for clients to configure products directly?
+                  </button>
+                </h3>
+                <div id="mfgFaq5" class="accordion-collapse collapse" data-bs-parent="#furniMfgFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. APIs pass customer-selected dimensions, finishes, and hardware options straight into CPQ pricing, BOM generation, and shop-floor scheduling.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same structure as index.html, OriPole branding) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>hello@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 120 456 7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search OriPole CAD/CAM nesting, dynamic BOM, CNC post-processor, WIP tracking..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown Click Toggle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Development Industry — OriPole</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.78) 55%, rgba(7, 11, 20, 0.45) 100%),
+                  url("https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 185px 0 115px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    /* Section Headings */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oripole-text);
+    }
+
+    .op-section {
+      padding: 90px 0;
+    }
+
+    .op-section-alt {
+      background-color: var(--oripole-surface);
+    }
+
+    /* Feature Visuals & Cards */
+    .op-feature-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+      display: block;
+    }
+
+    .op-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .op-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 85, 255, 0.1);
+      border-color: rgba(0, 85, 255, 0.35);
+    }
+
+    .op-card-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--oripole-surface);
+    }
+
+    .op-card-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .op-stat-box {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      height: 100%;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .op-stat-num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--oripole-blue);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .op-why-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      padding: 22px;
+      height: 100%;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .op-cta-banner {
+      background: var(--oripole-dark);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 38px 32px;
+    }
+
+    .op-cta-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(0, 85, 255, 0.06);
+      color: var(--oripole-blue);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+        <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos-software">Restaurant POS Software</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+911204567890" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>+91 120 456 7890</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <div class="op-eyebrow text-white">About Our Software Development Division</div>
+        <h1>Software Development</h1>
+        <ul class="op-breadcrumb">
+          <li><a href="./">Home</a></li>
+          <li>&gt;</li>
+          <li><a href="industries">Industries</a></li>
+          <li>&gt;</li>
+          <li><span>Software Development</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1. About Our Software Development Division & Engineering Ecosystem -->
+    <section class="op-section" id="about-software-dev">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="op-eyebrow">About Our Software Development Division</div>
+            <h2 class="op-section-title mb-3">Custom &amp; Scalable Software Engineering for Modern Businesses</h2>
+            <p class="text-muted mb-3" style="line-height: 1.75;">
+              At OriPole, our Software Development division builds reliable web platforms, mobile applications, enterprise systems, and business automation tools tailored to real operational workflows.
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.75;">
+              From architecture design and API engineering to quality assurance, cloud deployment, and long-term maintenance, we turn complex requirements into maintainable, high-performance software.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#dev-features" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Explore Capabilities →</a>
+              <a href="contact" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">Discuss Your Project</a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1100&q=80"
+              alt="Clean source code and application architecture on developer display"
+              class="op-feature-img"
+            />
+          </div>
+        </div>
+
+        <!-- Core Engineering Pillars -->
+        <div class="row g-4 mt-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Full-stack web and backend software engineering" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h5 fw-bold mb-2">Web &amp; Full-Stack Applications</h3>
+                  <p class="text-muted small mb-0">
+                    Builds responsive frontends, resilient APIs, and relational/document databases engineered for speed and clarity.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="Mobile applications and cross-platform product engineering" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h5 fw-bold mb-2">Mobile &amp; Cross-Platform Apps</h3>
+                  <p class="text-muted small mb-0">
+                    Delivers intuitive mobile experiences and connected backend services that keep teams and customers engaged.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Software architecture, testing, and agile delivery" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h5 fw-bold mb-2">Enterprise &amp; Workflow Systems</h3>
+                  <p class="text-muted small mb-0">
+                    Automates billing, inventory, CRM, and reporting workflows with structured testing and clean documentation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Key Features of Our Software Development Services -->
+    <section class="op-section op-section-alt" id="dev-features">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Key Features of Our Software Development Services</div>
+            <h2 class="op-section-title mb-2">Clean Architecture, API Integration, QA Testing, Security &amp; Ongoing Support</h2>
+            <p class="text-muted mb-0">
+              Engineered for maintainability, performance, and smooth integration across existing tools and cloud environments.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Start a Software Build →</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80" alt="Bespoke software engineering and modular code architecture" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h6 fw-bold mb-2">Bespoke Software Architecture</h3>
+                  <p class="text-muted small mb-0">
+                    Designs modular, well-documented codebases tailored to your exact business logic and growth roadmap.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="API integrations, databases, and analytics dashboards" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h6 fw-bold mb-2">Seamless API &amp; System Integration</h3>
+                  <p class="text-muted small mb-0">
+                    Connects third-party APIs, payment/messaging gateways, databases, and legacy tools without data silos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Automated and manual quality assurance testing workflows" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h6 fw-bold mb-2">Quality Assurance &amp; Testing</h3>
+                  <p class="text-muted small mb-0">
+                    Validates functionality, UI workflows, and API responses through structured manual and automated testing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" alt="Application security practices and access controls" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h6 fw-bold mb-2">Security &amp; Reliability</h3>
+                  <p class="text-muted small mb-0">
+                    Implements role access controls, input validation, and dependable error handling across production releases.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Cloud deployment, CI/CD pipelines, and scalable hosting" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">05</span>
+                  <h3 class="h6 fw-bold mb-2">Cloud Deployment &amp; Scalability</h3>
+                  <p class="text-muted small mb-0">
+                    Deploys applications on modern cloud and web hosting environments ready to handle growing traffic.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Agile sprints, technical documentation, and post-launch support" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">06</span>
+                  <h3 class="h6 fw-bold mb-2">Agile Delivery &amp; Maintenance</h3>
+                  <p class="text-muted small mb-0">
+                    Ships in iterative milestones with clear technical documentation, bug fixes, and post-launch enhancements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="op-cta-banner mt-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="op-eyebrow text-info">Build With OriPole</div>
+              <h2 class="h3 fw-bold mb-2 text-white">Ready to Build Custom Software That Scales?</h2>
+              <p class="mb-4" style="color: rgba(255,255,255,0.82);">
+                Partner with OriPole for web apps, mobile apps, custom ERPs/CRMs, and automated workflows backed by clean engineering and support.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="contact" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold">Get a Quote →</a>
+                <a href="products" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-semibold">Explore Ready Products</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <img
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80"
+                alt="OriPole software engineering and consulting team"
+                class="op-cta-img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Our Impact in Numbers & Why Partner with Us -->
+    <section class="op-section" id="impact-and-why-us">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <div class="op-eyebrow">Our Impact in Numbers</div>
+          <h2 class="op-section-title mb-2">Proven Engineering Track Record</h2>
+          <p class="text-muted mb-0">
+            Delivering dependable software products, web platforms, and custom business systems.
+          </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-3 col-sm-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">500+</div>
+              <div class="fw-semibold text-dark">Happy Clients</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">750+</div>
+              <div class="fw-semibold text-dark">Projects Completed</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">10+</div>
+              <div class="fw-semibold text-dark">Years in Business</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">99%</div>
+              <div class="fw-semibold text-dark">Uptime Guarantee (%)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row align-items-center mb-4 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Why Partner with Us for Software Development?</div>
+            <h2 class="op-section-title mb-0">Structured Engineering, Transparency &amp; Long-Term Support</h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="op-why-card">
+              <span class="op-step-badge">01</span>
+              <h3 class="h6 fw-bold mb-2">Full-Stack &amp; Domain Depth</h3>
+              <p class="text-muted small mb-0">
+                Hands-on experience building web portals, business management software, APIs, and database-driven systems.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="op-why-card">
+              <span class="op-step-badge">02</span>
+              <h3 class="h6 fw-bold mb-2">Maintainable &amp; Scalable Code</h3>
+              <p class="text-muted small mb-0">
+                Clean structure, clear documentation, and modular components that remain easy to extend over time.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="op-why-card">
+              <span class="op-step-badge">03</span>
+              <h3 class="h6 fw-bold mb-2">Quality-First Mindset</h3>
+              <p class="text-muted small mb-0">
+                Thorough testing across UI flows, edge cases, and integrations before releasing features to production.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="op-why-card">
+              <span class="op-step-badge">04</span>
+              <h3 class="h6 fw-bold mb-2">Ongoing Support &amp; Updates</h3>
+              <p class="text-muted small mb-0">
+                Dependable post-launch assistance for bug fixes, performance tuning, and feature rollouts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Frequently Asked Questions -->
+    <section class="op-section op-section-alt" id="faq">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="op-eyebrow">Frequently Asked Questions</div>
+            <h2 class="op-section-title mb-2">Common Questions About Software Development</h2>
+            <p class="text-muted mb-4">
+              Quick answers on custom builds, tech stack selection, timelines, testing, and post-launch maintenance.
+            </p>
+
+            <div class="accordion" id="swDevFaqAccordion">
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#swFaq1" aria-expanded="true">
+                    Can you build custom software tailored to our specific workflow?
+                  </button>
+                </h3>
+                <div id="swFaq1" class="accordion-collapse collapse show" data-bs-parent="#swDevFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. We design custom web applications, portals, dashboards, and automation tools around your exact business roles, rules, and reporting needs.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#swFaq2">
+                    How do you ensure quality and reliability before launch?
+                  </button>
+                </h3>
+                <div id="swFaq2" class="accordion-collapse collapse" data-bs-parent="#swDevFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Every build goes through structured functional, UI, and API verification to catch regressions, broken workflows, or data issues early.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#swFaq3">
+                    Can you integrate new software with our existing tools or databases?
+                  </button>
+                </h3>
+                <div id="swFaq3" class="accordion-collapse collapse" data-bs-parent="#swDevFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. We build REST/webhook integrations and connect relational or NoSQL databases, messaging/payment APIs, and internal business systems.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#swFaq4">
+                    Do you provide documentation and post-launch maintenance?
+                  </button>
+                </h3>
+                <div id="swFaq4" class="accordion-collapse collapse" data-bs-parent="#swDevFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. We provide clear technical documentation along with ongoing maintenance, bug resolution, and feature updates as your business grows.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#swFaq5">
+                    How do we get a project estimate or proposal?
+                  </button>
+                </h3>
+                <div id="swFaq5" class="accordion-collapse collapse" data-bs-parent="#swDevFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Share your core requirements, target modules, and timeline via our Contact or Get a Quote page to receive a tailored scope and proposal.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same structure as index.html, OriPole branding) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>hello@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 120 456 7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search OriPole software development, web apps, APIs, QA testing, cloud..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown Click Toggle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

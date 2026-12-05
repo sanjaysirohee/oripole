@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming Industry — OriPole</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.8) 55%, rgba(7, 11, 20, 0.48) 100%),
+                  url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 185px 0 115px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-hero-lead {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    /* Hero Engine Card */
+    .op-engine-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 22px;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .op-engine-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #38bdf8;
+    }
+
+    /* Section Headings */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oripole-text);
+    }
+
+    .op-section {
+      padding: 90px 0;
+    }
+
+    .op-section-alt {
+      background-color: var(--oripole-surface);
+    }
+
+    /* Feature Visuals & Cards */
+    .op-feature-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+      display: block;
+    }
+
+    .op-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .op-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 85, 255, 0.1);
+      border-color: rgba(0, 85, 255, 0.35);
+    }
+
+    .op-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .op-stat-box {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      height: 100%;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .op-stat-num {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--oripole-blue);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .op-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+
+    .op-check-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: var(--oripole-muted);
+    }
+
+    .op-check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--oripole-blue);
+      font-weight: 800;
+    }
+
+    .op-cta-banner {
+      background: var(--oripole-dark);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(0, 85, 255, 0.06);
+      color: var(--oripole-blue);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+        <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos-software">Restaurant POS Software</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+911204567890" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>+91 120 456 7890</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="op-eyebrow text-white">Next-Gen Game Tech</div>
+            <h1>We Engineer the Future of Interactive Gaming</h1>
+            <p class="op-hero-lead">
+              Empowering game studios worldwide with enterprise-grade backend infrastructure, high-performance game logic pipelines, and immersive real-time multiplayer systems.
+            </p>
+            <a href="#enterprise-architecture" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold">Explore Game Infrastructure →</a>
+            <ul class="op-breadcrumb">
+              <li><a href="./">Home</a></li>
+              <li>&gt;</li>
+              <li><a href="industries">Industries</a></li>
+              <li>&gt;</li>
+              <li><span>Gaming Industry</span></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="op-engine-card">
+              <div class="small text-info fw-semibold mb-1">Engine-Agnostic Mastery</div>
+              <div class="fw-bold mb-3">Optimized Integration Modules</div>
+              <p class="small mb-3" style="color: rgba(255,255,255,0.8); line-height: 1.65;">
+                Built for Unreal Engine 5, Unity, and custom proprietary internal rendering pipelines.
+              </p>
+              <div class="row g-2">
+                <div class="col-4">
+                  <div class="op-engine-pill">UE5</div>
+                </div>
+                <div class="col-4">
+                  <div class="op-engine-pill">Unity</div>
+                </div>
+                <div class="col-4">
+                  <div class="op-engine-pill">C++</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Industry Expertise & Metrics -->
+    <section class="op-section op-section-alt" id="industry-expertise">
+      <div class="container">
+        <div class="row align-items-center g-5 mb-5">
+          <div class="col-lg-6">
+            <div class="op-eyebrow">Industry Expertise</div>
+            <h2 class="op-section-title mb-3">Empowering Studios to Build Scale-Ready Virtual Worlds</h2>
+            <p class="text-muted mb-3" style="line-height: 1.75;">
+              The modern gaming ecosystem demands precision, low latency, and scalability. As virtual environments expand, backend systems must support concurrent operations without performance degradation.
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.75;">
+              OriPole’s game engineering team bridges creative vision and software reliability—handling real-time database sync, matchmaking algorithms, and LiveOps so designers can focus on gameplay loops.
+            </p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="fw-bold text-primary small">99.99% Guaranteed Uptime</div>
+                  <div class="text-muted small">Resilient architecture design.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="fw-bold text-primary small">Robust Anti-Cheat Systems</div>
+                  <div class="text-muted small">Securing integrity dynamically.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1100&q=80"
+              alt="Competitive gaming arena, high-framerate displays, and multiplayer setup"
+              class="op-feature-img"
+            />
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">15M+</div>
+              <div class="fw-semibold text-dark small">Active Players Supported</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">less than 15ms</div>
+              <div class="fw-semibold text-dark small">Average API Latency</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">500+</div>
+              <div class="fw-semibold text-dark small">Custom Core Shaders</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="op-stat-box">
+              <div class="op-stat-num">24/7</div>
+              <div class="fw-semibold text-dark small">Live-Ops Monitoring</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Enterprise Architecture -->
+    <section class="op-section" id="enterprise-architecture">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Enterprise Architecture</div>
+            <h2 class="op-section-title mb-2">Decoupled Game Engineering Engineered for Maximum Reliability</h2>
+            <p class="text-muted mb-0">
+              Backend microservices, low-latency multiplayer netcode, and cross-platform graphics pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h5 fw-bold mb-2">Scalable LiveOps &amp; Backend Systems</h3>
+                  <p class="text-muted small mb-0">
+                    Cloud-native microservices managing real-time state, player persistence, and inventory across global regions using Redis clusters, Kubernetes orchestration, and custom database schemas so game economies stay synchronized and secure.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h5 fw-bold mb-2">Low-Latency Multiplayer Netcode</h3>
+                  <p class="text-muted small mb-0">
+                    Client-side prediction, entity interpolation, and lag-compensation algorithms for competitive multiplayer matches, supporting both peer-to-peer topologies and elastic dedicated game servers that scale on demand.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h5 fw-bold mb-2">Cross-Platform Graphics Rendering</h3>
+                  <p class="text-muted small mb-0">
+                    Rendering pipelines, Vulkan and DirectX 12 integrations, and custom runtime shaders tuned for consoles, PC, and mobile hardware while protecting framerates and memory overhead.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="op-cta-banner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <h3 class="h4 fw-bold text-white mb-2">Ready to accelerate your launch date?</h3>
+              <p class="mb-0 small" style="color: rgba(255,255,255,0.82); line-height: 1.7;">
+                Partner with our expert developers and optimize your core architecture today.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Partner With OriPole →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Engineered Excellence -->
+    <section class="op-section op-section-alt" id="engineered-excellence">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Engineered Excellence</div>
+            <h2 class="op-section-title mb-2">Robust Features Tailored for Modern Games</h2>
+            <p class="text-muted mb-0">
+              Infrastructure modules for matchmaking, economy validation, telemetry ingestion, and cross-platform progression.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h6 fw-bold mb-2">Smart Matchmaking</h3>
+                  <p class="text-muted small mb-0">
+                    Custom algorithms grouping players based on dynamic skill rating, geography, and network connection quality.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h6 fw-bold mb-2">Secure Economy</h3>
+                  <p class="text-muted small mb-0">
+                    Microtransaction databases with validation checks to prevent transaction manipulation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h6 fw-bold mb-2">Advanced Telemetry</h3>
+                  <p class="text-muted small mb-0">
+                    High-throughput data ingestion pipelines tracking gamer engagement, frame drops, and live bugs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h6 fw-bold mb-2">Cross-Progression</h3>
+                  <p class="text-muted small mb-0">
+                    Unified player account configurations allowing seamless progression across console, PC, and mobile screens.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What We Deliver -->
+    <section class="op-section" id="what-we-deliver">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">What We Deliver</div>
+            <h2 class="op-section-title mb-2">Complete Lifecycle Game Development Services</h2>
+            <p class="text-muted mb-0">
+              From pre-production C++/C# prototyping to backend server orchestration, LiveOps, and console porting.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Start a Build →</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h5 fw-bold mb-2">Game Prototyping &amp; Development</h3>
+                  <p class="text-muted small mb-2">
+                    Turn abstract designs into functional C++/C# prototypes with modular codebases built for long-term updates.
+                  </p>
+                  <ul class="op-check-list">
+                    <li>Mechanics Design &amp; Balance</li>
+                    <li>Physics Pipeline Optimization</li>
+                    <li>SDK &amp; API Integrations</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h5 fw-bold mb-2">Backend Server Infrastructure</h3>
+                  <p class="text-muted small mb-2">
+                    Deploy auto-scaling backend cloud services for concurrent connections with data protection guarantees.
+                  </p>
+                  <ul class="op-check-list">
+                    <li>Distributed Database Solutions</li>
+                    <li>Server orchestration (Kubernetes)</li>
+                    <li>WebSockets &amp; gRPC Interfaces</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h5 fw-bold mb-2">Console &amp; System Porting</h3>
+                  <p class="text-muted small mb-2">
+                    Transition titles from PC to Xbox, PlayStation, Nintendo Switch, and mobile while meeting platform compliance requirements.
+                  </p>
+                  <ul class="op-check-list">
+                    <li>Devkit Certification Support</li>
+                    <li>Low-level Hardware Optimization</li>
+                    <li>Input &amp; UI Adaptations</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section class="op-section op-section-alt" id="faq">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="op-eyebrow">FAQ · Technical Frequently Asked Questions</div>
+            <h2 class="op-section-title mb-2">Answers on Engines, Netcode, Integration &amp; Security</h2>
+            <p class="text-muted mb-4">
+              Details on supported engines, multiplayer latency, existing project integration, and anti-cheat protection.
+            </p>
+
+            <div class="accordion" id="gamingFaqAccordion">
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#gameFaq1" aria-expanded="true">
+                    Which specific game engines does your engineering team support?
+                  </button>
+                </h3>
+                <div id="gameFaq1" class="accordion-collapse collapse show" data-bs-parent="#gamingFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    We build integration modules and gameplay systems for Unreal Engine 5, Unity, and custom proprietary C++ or internal rendering engines.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#gameFaq2">
+                    How do you guarantee ultra-low latency for global multiplayer operations?
+                  </button>
+                </h3>
+                <div id="gameFaq2" class="accordion-collapse collapse" data-bs-parent="#gamingFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    We combine client-side prediction, entity interpolation, and lag-compensation logic with regionally distributed dedicated servers that auto-scale near player clusters.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#gameFaq3">
+                    Can you integrate into our studio's pre-existing active project?
+                  </button>
+                </h3>
+                <div id="gameFaq3" class="accordion-collapse collapse" data-bs-parent="#gamingFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. Our engineers audit existing codebases, netcode, databases, or rendering pipelines and plug in modular services without disrupting active production milestones.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#gameFaq4">
+                    Do you provide comprehensive security solutions against modern cheats?
+                  </button>
+                </h3>
+                <div id="gameFaq4" class="accordion-collapse collapse" data-bs-parent="#gamingFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. We pair server-authoritative state validation and transaction integrity checks with runtime telemetry and anti-cheat defenses to detect anomalous behavior dynamically.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same structure as index.html, OriPole branding) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>hello@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 120 456 7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search OriPole Unreal Engine 5, Unity, multiplayer netcode, LiveOps..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown Click Toggle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

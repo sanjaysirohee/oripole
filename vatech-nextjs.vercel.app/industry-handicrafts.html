@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handicrafts Industry — OriPole</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.8) 55%, rgba(7, 11, 20, 0.48) 100%),
+                  url("https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 185px 0 115px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-hero-lead {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    /* Hero Summary Card */
+    .op-craft-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 22px;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .op-craft-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      height: 100%;
+    }
+
+    /* Section Headings */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oripole-text);
+    }
+
+    .op-section {
+      padding: 90px 0;
+    }
+
+    .op-section-alt {
+      background-color: var(--oripole-surface);
+    }
+
+    /* Feature Visuals & Cards */
+    .op-feature-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+      display: block;
+    }
+
+    .op-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .op-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 85, 255, 0.1);
+      border-color: rgba(0, 85, 255, 0.35);
+    }
+
+    .op-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .op-suite-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      margin-bottom: 10px;
+    }
+
+    .op-suite-featured {
+      border: 2px solid var(--oripole-blue);
+    }
+
+    .op-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+    }
+
+    .op-check-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: var(--oripole-muted);
+    }
+
+    .op-check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--oripole-blue);
+      font-weight: 800;
+    }
+
+    .op-quote-strip {
+      background: var(--oripole-dark);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 26px 30px;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(0, 85, 255, 0.06);
+      color: var(--oripole-blue);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+        <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos-software">Restaurant POS Software</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+911204567890" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>+91 120 456 7890</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="op-eyebrow text-white">Next-Gen Artisan Software Suite</div>
+            <h1>Bridging Traditional Craftsmanship with Smart Automation</h1>
+            <p class="op-hero-lead">
+              Streamline global supply chains, trace authentic provenance, optimize inventories, and empower modern artisans with our tailor-made Handicrafts ERP and Omni-Channel SaaS solution.
+            </p>
+            <a href="#core-solution-suites" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold">Explore Handicrafts ERP →</a>
+            <ul class="op-breadcrumb">
+              <li><a href="./">Home</a></li>
+              <li>&gt;</li>
+              <li><a href="industries">Industries</a></li>
+              <li>&gt;</li>
+              <li><span>Handicrafts Industry</span></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="op-craft-card">
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <div class="op-craft-stat">
+                    <div class="fw-bold text-info fs-4">85%</div>
+                    <div class="small text-light opacity-75">Inventory Efficiency Lift</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="op-craft-stat">
+                    <div class="fw-bold text-info fs-4">100%</div>
+                    <div class="small text-light opacity-75">Fair-Trade Traceability</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-3 mb-2" style="background: rgba(255,255,255,0.06);">
+                <div class="fw-semibold small text-white">Global Marketplace Channel Sync</div>
+                <div class="small text-light opacity-75">Etsy, Shopify, Amazon &amp; B2B Portals</div>
+              </div>
+
+              <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.06);">
+                <div class="fw-semibold small text-white">Global Compliance</div>
+                <div class="small text-light opacity-75">GDPR &amp; Fair Trade Sourcing Audit Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. The Digital Craft Revolution -->
+    <section class="op-section op-section-alt" id="digital-craft-revolution">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="op-eyebrow">The Digital Craft Revolution</div>
+            <h2 class="op-section-title mb-3">Empowering the Soul of Artistry with Technology</h2>
+            <p class="text-muted mb-3" style="line-height: 1.75;">
+              The global handicrafts sector is fragmented, dynamic, and deeply human. Our software solution honors this uniqueness while injecting operational discipline.
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.75;">
+              We replace complex spreadsheets with simple, secure cloud workflows optimized specifically for handmade-product lifecycle management. From the initial clay prep or loom setup to international customs clearance and retail delivery.
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="fw-bold text-primary small">Flexible SKU Management</div>
+                  <div class="text-muted small">For products with natural variations</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="fw-bold text-primary small">Artisan Portal</div>
+                  <div class="text-muted small">Manage localized payouts &amp; materials</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-white border rounded-3">
+              <div class="fw-bold text-dark small mb-1">Real-time Sync · A Unified Commerce Operating System Built Specifically for Unique Handcrafted Inventories</div>
+              <p class="text-muted small mb-0">
+                Traditional ERPs fail because handmade products do not come from automated assembly lines. Our platform embraces structural variations, multiple artisan sources, and slow-production cycles, keeping your digital storefront and your actual warehouse in perfect balance.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1100&q=80"
+              alt="Traditional handloom weaving, handmade pottery, and artisan craft production"
+              class="op-feature-img"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scalable Enterprise Engine & 4 Stages -->
+    <section class="op-section" id="scalable-enterprise-engine">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-4 g-3">
+          <div class="col-lg-9">
+            <div class="op-eyebrow">Scalable Enterprise Engine</div>
+            <h2 class="op-section-title mb-3">Overcoming the Complexities of Scaling Artisanal Supply Chains</h2>
+            <p class="text-muted mb-2" style="line-height: 1.75;">
+              Handicraft brands operate in a dual reality: preservation of heritage craft methods and demanding modern consumer expectations. Delivering a unique, story-driven product with Amazon-level speed and precision is the ultimate industry challenge.
+            </p>
+            <p class="text-muted mb-2" style="line-height: 1.75;">
+              Our platform acts as your operations hub, digitizing everything from raw component tracking (cotton, clay, precious metal weights) to fair-wage computation, quality assurance protocols, international customs classification (HS Codes), and eco-friendly packing optimization.
+            </p>
+            <p class="text-muted mb-0" style="line-height: 1.75;">
+              By converting physical craft dynamics into digital milestones, you can comfortably scale from 100 to 100,000 monthly orders without losing the soul of your artisanal product line.
+            </p>
+          </div>
+        </div>
+
+        <div class="op-quote-strip mb-5">
+          <p class="mb-0 small fst-italic" style="color: rgba(255,255,255,0.9);">
+            "Designed for cooperatives, heritage brands, exporters, and luxury design houses who need absolute control over their ethical value chain."
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">Stage 1</span>
+                  <h3 class="h5 fw-bold mb-2">Artisan Allocation</h3>
+                  <p class="text-muted small mb-0">
+                    Dispatch raw materials, manage deposit advances, and track completion timelines transparently.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">Stage 2</span>
+                  <h3 class="h5 fw-bold mb-2">Quality Gatekeep</h3>
+                  <p class="text-muted small mb-0">
+                    Mobile-first picture submissions allow QC validation before products ever ship from rural hubs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">Stage 3</span>
+                  <h3 class="h5 fw-bold mb-2">Hybrid SKU Catalog</h3>
+                  <p class="text-muted small mb-0">
+                    Dynamically group variations under parental designs to simplify inventory mapping across marketplaces.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">Stage 4</span>
+                  <h3 class="h5 fw-bold mb-2">Ethical Provenance</h3>
+                  <p class="text-muted small mb-0">
+                    Generate verified QR codes for product tags, giving consumers a transparent view of the artisan's story.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features & Workflows -->
+    <section class="op-section op-section-alt" id="features-workflows">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Features &amp; Workflows</div>
+            <h2 class="op-section-title mb-2">Engineered for Your Craft's Unique Operations</h2>
+            <p class="text-muted mb-0">
+              No boilerplate setups. Our modules are built for the actual workflows of woodworkers, textile weavers, ceramicists, and jewelry designers.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h5 fw-bold mb-2">Variation &amp; Batch Tracking</h3>
+                  <p class="text-muted small mb-0">
+                    Manage natural dye variances, shape/size tolerances, and minor design deviations under single master models seamlessly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h5 fw-bold mb-2">Artisan Wages &amp; Deposits</h3>
+                  <p class="text-muted small mb-0">
+                    Supports wage advances, piecemeal accounting, dynamic material deductions, and mobile money payouts (M-Pesa, UPI, etc.).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h5 fw-bold mb-2">Story-Driven QR Tagging</h3>
+                  <p class="text-muted small mb-0">
+                    Automatically generate individual QR codes linked to rich pages showing artisan bios, geography, and production media.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h5 fw-bold mb-2">Raw Material Planning</h3>
+                  <p class="text-muted small mb-0">
+                    Calculate precise demand projections for core materials like specialized clay, yarn, natural dyes, and metal molds.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">05</span>
+                  <h3 class="h5 fw-bold mb-2">Omnichannel Engine</h3>
+                  <p class="text-muted small mb-0">
+                    Instantly sync product listings, stock counts, and orders across wholesale catalogs, Shopify, Etsy, and global B2B outlets.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">06</span>
+                  <h3 class="h5 fw-bold mb-2">Landed Cost Accounting</h3>
+                  <p class="text-muted small mb-0">
+                    Analyze real margins by factorizing artisan labor costs, raw materials, freight forwarding duties, and customs fees.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Core Solution Suites -->
+    <section class="op-section" id="core-solution-suites">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Core Solution Suites</div>
+            <h2 class="op-section-title mb-2">Tailored Enterprise Software Offerings</h2>
+            <p class="text-muted mb-0">
+              Choose the perfect module to transform and optimize your unique handicrafts business model.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Schedule a Demo →</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-suite-tag">Core Solution</span>
+                  <h3 class="h5 fw-bold mb-2">Artisan-First ERP</h3>
+                  <p class="text-muted small mb-0">
+                    Built from the ground up to support remote artisan management, direct material dispatching, and fair-wage ledger tracking without any complexity.
+                  </p>
+                  <ul class="op-check-list">
+                    <li>Payout Ledger</li>
+                    <li>Material Allocation Tracks</li>
+                    <li>Offline-capable SMS features</li>
+                    <li>Production Progress Dashboards</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card op-suite-featured">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-suite-tag">Popular Choice</span>
+                  <h3 class="h5 fw-bold mb-2">Omnichannel Hub</h3>
+                  <p class="text-muted small mb-0">
+                    Synchronize your unique, low-volume, high-value inventory items simultaneously across all global consumer marketplaces and luxury retail locations.
+                  </p>
+                  <ul class="op-check-list">
+                    <li>Shopify, Amazon, Etsy Integration</li>
+                    <li>Automated SKU Parent Mapping</li>
+                    <li>Dynamic Price Sheet Calculators</li>
+                    <li>Real-Time Multi-Warehouse Sync</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-suite-tag">Luxury &amp; Compliance</span>
+                  <h3 class="h5 fw-bold mb-2">Provenance Tracker</h3>
+                  <p class="text-muted small mb-0">
+                    Establish absolute, verifiable transparency. Our secure system details every origin stage for export auditing and customer narrative engagement.
+                  </p>
+                  <ul class="op-check-list">
+                    <li>Secure Provenance Audits</li>
+                    <li>Custom QR Landing Page Builders</li>
+                    <li>High-Grade Media Storage Integration</li>
+                    <li>Fair Trade Sourcing Validation Reports</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ Section -->
+    <section class="op-section op-section-alt" id="faq">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="op-eyebrow">FAQ Section · Frequently Asked Operational Questions</div>
+            <h2 class="op-section-title mb-2">Operational &amp; Technical Questions</h2>
+            <p class="text-muted mb-4">
+              Have concerns about implementing modern software within a fragmented, creative workspace? Let us clear up the core details.
+            </p>
+
+            <div class="p-4 bg-white border rounded-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <div class="fw-bold text-dark">Need customized modules?</div>
+                <div class="text-muted small">
+                  Our developers excel at designing tailored extensions for specialized loom setups, metal foundries, and raw material metrics.
+                </div>
+              </div>
+              <a href="contact" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold btn-sm">Talk to Engineers</a>
+            </div>
+
+            <div class="accordion" id="handicraftsFaqAccordion">
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#hcFaq1" aria-expanded="true">
+                    How does the software handle hand-made items that have physical variation?
+                  </button>
+                </h3>
+                <div id="hcFaq1" class="accordion-collapse collapse show" data-bs-parent="#handicraftsFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Our software utilizes a unique hybrid SKU architecture. Under a master parent pattern SKU, you can create child variation batches (for color shades, minor dimensions, weight ranges) so you can accurately track physical stock variations without breaking search parameters on platforms like Shopify or Etsy.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#hcFaq2">
+                    Can we track artisan wages and raw material advances offline?
+                  </button>
+                </h3>
+                <div id="hcFaq2" class="accordion-collapse collapse" data-bs-parent="#handicraftsFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. Our Artisan-First ERP includes offline-capable SMS updates and queued mobile sync so field coordinators can record raw material dispatches, deposit advances, and piecemeal payouts in low-connectivity craft clusters.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#hcFaq3">
+                    Does the software support fair-trade and ethical audit compliance?
+                  </button>
+                </h3>
+                <div id="hcFaq3" class="accordion-collapse collapse" data-bs-parent="#handicraftsFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Yes. Every raw material dispatch, wage ledger entry, and artisan milestone is timestamped and exportable into Fair Trade sourcing validation reports and consumer-facing QR provenance pages.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#hcFaq4">
+                    How easy is it to migrate our current inventory data into this system?
+                  </button>
+                </h3>
+                <div id="hcFaq4" class="accordion-collapse collapse" data-bs-parent="#handicraftsFaqAccordion">
+                  <div class="accordion-body text-muted small">
+                    Our onboarding team imports your existing spreadsheets, Shopify/Etsy catalogs, and warehouse stock counts into structured parent-child SKUs with full verification before go-live.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same structure as index.html, OriPole branding) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>hello@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 120 456 7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search OriPole Artisan ERP, hybrid SKU, Etsy/Shopify sync, provenance QR..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown Click Toggle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Services — OriPole</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --oripole-blue: #0055ff;
+      --oripole-blue-dark: #003ec2;
+      --oripole-navy: #072940;
+      --oripole-dark: #090d16;
+      --oripole-teal: #00b894;
+      --oripole-surface: #f5f7fa;
+      --oripole-text: #111827;
+      --oripole-muted: #5b6577;
+      --oripole-border: #e5e9f0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: "Rubik", "Plus Jakarta Sans", sans-serif;
+      color: var(--oripole-text);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Multi-column dropdown & mega-menu styles matching index.html header */
+    .nav-item.has-dropdown {
+      position: relative;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px;
+      z-index: 1050;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-item.has-dropdown:hover .dropdown-menu,
+    .nav-item.has-dropdown.is-open .dropdown-menu {
+      display: block;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a {
+      display: block;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-item.has-dropdown .dropdown-menu a:hover {
+      background: #0055ff;
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .nav-item.has-dropdown .dropdown-menu.op-mega-2col {
+        min-width: 520px;
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .dropdown-menu.op-mega-3col {
+        min-width: 690px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+
+      .nav-item.has-dropdown .op-mega-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px 10px;
+      }
+    }
+
+    /* Hero Banner */
+    .op-banner {
+      position: relative;
+      background: linear-gradient(90deg, rgba(7, 11, 20, 0.94) 0%, rgba(7, 11, 20, 0.78) 55%, rgba(7, 11, 20, 0.45) 100%),
+                  url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 185px 0 115px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .op-banner h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .op-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .op-breadcrumb a {
+      color: #ffffff;
+    }
+
+    /* Section Headings */
+    .op-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oripole-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .op-eyebrow::after {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--oripole-blue), #8b5cf6);
+      display: inline-block;
+    }
+
+    .op-section-title {
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--oripole-text);
+    }
+
+    .op-section {
+      padding: 90px 0;
+    }
+
+    .op-section-alt {
+      background-color: var(--oripole-surface);
+    }
+
+    /* Feature Visuals & Cards */
+    .op-feature-img {
+      width: 100%;
+      height: 385px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+      display: block;
+    }
+
+    .op-card {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .op-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 85, 255, 0.1);
+      border-color: rgba(0, 85, 255, 0.35);
+    }
+
+    .op-card-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--oripole-surface);
+    }
+
+    .op-card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .op-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(0, 85, 255, 0.1);
+      color: var(--oripole-blue);
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .op-pillar-pill {
+      background: #ffffff;
+      border: 1px solid var(--oripole-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      height: 100%;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .op-module-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 85, 255, 0.09);
+      color: var(--oripole-blue);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .op-cta-banner {
+      background: var(--oripole-dark);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 38px 32px;
+    }
+
+    .op-cta-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Floating Pill Navbar (Same as index.html) -->
+  <header class="site-header">
+    <div class="container nav-pill">
+      <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+        <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="./" class="nav-trigger" style="display: inline-block; text-decoration: none;">Home</a>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Company <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="about">About Us</a>
+            <a href="our-team">Our Team</a>
+            <a href="blog">Blogs</a>
+            <a href="technologies">Technologies</a>
+            <a href="portfolio">Portfolio</a>
+            <a href="media">Media</a>
+            <a href="faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Website Design <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="website-designing">Website Designing</a>
+              <a href="psd-to-html-design">PSD To HTML Design</a>
+              <a href="static-website-design">Static Website Design</a>
+              <a href="landing-page-website">Landing Page Website</a>
+              <a href="startup-website-design">Startup Website Design</a>
+              <a href="email-template-design">Email Template Design</a>
+              <a href="free-website-design">Free Website Design</a>
+              <a href="custom-website-development">Custom Website Development</a>
+              <a href="dynamic-website-design">Dynamic Website Design</a>
+              <a href="multi-vendor-website-development">Multi Vendor Website Development</a>
+              <a href="corporate-website-design">Corporate Website Design</a>
+              <a href="business-profile-website">Business Profile Website</a>
+              <a href="cms-development">CMS Development</a>
+              <a href="informative-website">Informative Website</a>
+              <a href="crm-development">CRM Development</a>
+              <a href="portfolio-website">Portfolio Website</a>
+              <a href="ecommerce-website-development">E-Commerce Website Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Services <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="software-development">Software Development</a>
+              <a href="seo-services">SEO Services</a>
+              <a href="ai-business-automation">AI Business Automation</a>
+              <a href="website-development">Website Development</a>
+              <a href="digital-marketing">Digital Marketing</a>
+              <a href="data-services">Data Services</a>
+              <a href="mobile-app-development">Mobile App Development</a>
+              <a href="online-marketing">Online Marketing</a>
+              <a href="web-hosting-services">Web Hosting Services</a>
+              <a href="ecommerce-development">E-Commerce Development</a>
+              <a href="smo">SMO</a>
+              <a href="domain-registration">Domain Registration</a>
+              <a href="shopify-development">Shopify Development</a>
+              <a href="bulk-sms-service">Bulk SMS Service</a>
+              <a href="real-estate-development">Real Estate Development</a>
+              <a href="erp-implementation">ERP Implementation</a>
+              <a href="otp-sms-gateway">OTP SMS Gateway</a>
+              <a href="election-campaign">Election Campaign</a>
+              <a href="agentic-ai-services">Agentic AI Services</a>
+              <a href="whatsapp-otp-services">WhatsApp OTP Services</a>
+              <a href="e-publishing-solutions">E-Publishing Solutions</a>
+              <a href="ai-automation-services">AI Automation Services</a>
+              <a href="rcs-message">RCS Message</a>
+              <a href="complete-it-solution">Complete IT Solution</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Products <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-2col">
+            <div class="op-mega-grid-2">
+              <a href="school-management-system">School Management System</a>
+              <a href="payroll-and-hr-system">Payroll and HR System</a>
+              <a href="social-networking-software">Social Networking Software</a>
+              <a href="attendance-management">Attendance Management</a>
+              <a href="hospital-management-system">Hospital Management System</a>
+              <a href="inventory-software">Inventory Software</a>
+              <a href="project-management-system">Project Management System</a>
+              <a href="shopping-website-software">Shopping Website Software</a>
+              <a href="restaurant-pos">Restaurant POS</a>
+              <a href="gst-billing-software">GST Billing Software</a>
+              <a href="hotel-management-system">Hotel Management System</a>
+              <a href="loan-management-software">Loan Management Software</a>
+              <a href="learning-and-exam-system">Learning and Exam System</a>
+              <a href="property-portal-software">Property Portal Software</a>
+              <a href="real-estate-property-software">Real Estate Property Software</a>
+              <a href="software-development">Software Development</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-trigger" aria-expanded="false">Industries <span>⌄</span></button>
+          <div class="dropdown-menu op-mega-3col">
+            <div class="op-mega-grid-3">
+              <a href="industry-it">Information Technology (IT)</a>
+              <a href="industry-tourism-travel">Tourism &amp; Travel</a>
+              <a href="industry-interior-design">Interior Design</a>
+              <a href="industry-software-development">Software Development</a>
+              <a href="industry-fashion">Fashion</a>
+              <a href="industry-furniture-manufacturing">Furniture Manufacturing</a>
+              <a href="industry-artificial-intelligence">Artificial Intelligence (AI)</a>
+              <a href="industry-media-entertainment">Media &amp; Entertainment</a>
+              <a href="industry-gaming">Gaming Industry</a>
+              <a href="industry-construction">Construction</a>
+              <a href="industry-advertising-marketing">Advertising &amp; Marketing</a>
+              <a href="industry-cybersecurity">Cybersecurity</a>
+              <a href="industry-real-estate">Real Estate</a>
+              <a href="industry-hr">Human Resources (HR)</a>
+              <a href="industry-blockchain-crypto">Blockchain &amp; Cryptocurrency</a>
+              <a href="industry-manufacturing">Manufacturing</a>
+              <a href="industry-security-services">Security Services</a>
+              <a href="industry-publishing">Publishing</a>
+              <a href="industry-healthcare">Healthcare</a>
+              <a href="industry-event-management">Event Management</a>
+              <a href="industry-animation-vfx">Animation &amp; VFX</a>
+              <a href="industry-education">Education</a>
+              <a href="industry-fitness-wellness">Fitness &amp; Wellness</a>
+              <a href="industry-jewelry">Jewelry Industry</a>
+              <a href="industry-e-learning">E-learning</a>
+              <a href="industry-sports">Sports Industry</a>
+              <a href="industry-handicrafts">Handicrafts Industry</a>
+              <a href="industry-ecommerce">E-commerce</a>
+              <a href="industry-beauty-cosmetics">Beauty &amp; Cosmetics</a>
+              <a href="industry-pet-care">Pet Care Industry</a>
+              <a href="industry-hospitality">Hospitality</a>
+              <a href="industry-furniture">Furniture Industry</a>
+              <a href="industry-digital-marketing">Digital Marketing</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="packages" class="nav-trigger" style="display: inline-block; text-decoration: none;">Packages</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact" class="nav-trigger" style="display: inline-block; text-decoration: none;">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn-blue" id="searchOpenBtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="contact" class="btn-pill-blue">Get a quote</a>
+
+        <a href="tel:+911204567890" class="phone-box">
+          <span class="phone-circle" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="phone-meta">
+            <small>Call for help</small>
+            <strong>+91 120 456 7890</strong>
+          </span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="op-banner">
+      <div class="container position-relative">
+        <div class="op-eyebrow text-white">About Data Services</div>
+        <h1>Data Services</h1>
+        <ul class="op-breadcrumb">
+          <li><a href="./">Home</a></li>
+          <li>&gt;</li>
+          <li><a href="services">Services</a></li>
+          <li>&gt;</li>
+          <li><span>Data Services</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1. About Data Services & How It Works -->
+    <section class="op-section" id="about-data-services">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="op-eyebrow">About Data Services</div>
+            <h2 class="op-section-title mb-3">We Provide the Best Data Services to Meet Client Needs</h2>
+            <p class="text-muted mb-3" style="line-height: 1.7;">
+              Data services enable reuse of information types across schemas and reuse of schemas across service operations. Because schemas align with logical data models defined by your data architecture, data services keep every layer consistent and maintainable.
+            </p>
+            <p class="text-muted mb-3" style="line-height: 1.7;">
+              In IT, data services also encompass third-party and cloud-delivered capabilities—often referred to as Data-as-a-Service (DaaS)—that manage, transform, and serve data reliably for applications and analytics.
+            </p>
+            <h3 class="h5 fw-bold mt-4 mb-2">How It Works</h3>
+            <p class="text-muted mb-4" style="line-height: 1.7;">
+              Data services provide an abstraction layer over stored data: data virtualization supports the underlying storage platform while data services programmatically locate, retrieve, and deliver heterogeneous data as middleware for application requests. Organizations gain cloud or hybrid-cloud storage flexibility, lower maintenance overhead, and reusable data services that save time on future development.
+            </p>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="op-pillar-pill">
+                  <div class="op-module-tag">Schema Reuse</div>
+                  <h4 class="h6 fw-bold mb-1">Logical Model Alignment</h4>
+                  <p class="text-muted small mb-0">
+                    Reuses consistent data types and schemas across operations and services.
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="op-pillar-pill">
+                  <div class="op-module-tag">Cloud &amp; Hybrid</div>
+                  <h4 class="h6 fw-bold mb-1">Middleware Abstraction</h4>
+                  <p class="text-muted small mb-0">
+                    Simplifies data access across cloud and hybrid storage with reusable interfaces.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=80"
+              alt="Data services analytics, schema integration, and cloud data architecture"
+              class="op-feature-img"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Key Features (All 24 Data & Platform Capabilities) -->
+    <section class="op-section op-section-alt" id="key-features">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 g-3">
+          <div class="col-lg-8">
+            <div class="op-eyebrow">Key Features</div>
+            <h2 class="op-section-title mb-2">Data Service Interfaces, Architecture &amp; Platform Capabilities</h2>
+            <p class="text-muted mb-0">
+              Mediator APIs, service controls, web services, design &amp; capacity tuning, feedback loops, lifecycle management, and interactive community features.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="contact" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Discuss Data Architecture →</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- 01 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Data Service Mediator API returning structured service data objects" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">01</span>
+                  <h3 class="h6 fw-bold mb-2">Data Service Mediator API</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    A programmatic Java interface for invoking data services and returning structured data objects with full Service Data Objects (SDO) support.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Data service control extensions for data service platform resources" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">02</span>
+                  <h3 class="h6 fw-bold mb-2">Data Service Control</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    A Java control extension (JCX) mechanism for accessing data service platform resources cleanly within enterprise applications.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Web service exposure for standardized data access" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">03</span>
+                  <h3 class="h6 fw-bold mb-2">Web Service</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Exposes a data service as a Web service so distributed systems can consume data over standard web service protocols and features.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Data service layout across heterogeneous data sources" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">04</span>
+                  <h3 class="h6 fw-bold mb-2">Data Service Layout</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Accounts for the number of data sources, complexity of logical data consolidation, and layout choices that affect performance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80" alt="Data service design for concurrent client requests" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">05</span>
+                  <h3 class="h6 fw-bold mb-2">Data Service Design</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Plans for overall client demand and simultaneous concurrent requests so services stay responsive under load.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <img src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80" alt="Hardware resources including CPUs, processing power, and memory allocation" class="op-card-img" />
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">06</span>
+                  <h3 class="h6 fw-bold mb-2">Hardware Resources</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Aligns CPU count, processing capacity, memory allocation, and infrastructure sizing with workload requirements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">07</span>
+                  <h3 class="h6 fw-bold mb-2">Rating and Comments</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Provides ratings and comments so users can share practical insights and experiences across applications.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">08</span>
+                  <h3 class="h6 fw-bold mb-2">User Feedback</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Captures structured user feedback after launch to identify improvements and refine features continuously.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 09 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">09</span>
+                  <h3 class="h6 fw-bold mb-2">Updates</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Turns user feedback into actionable enhancements and regular software updates that keep platforms relevant.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">10</span>
+                  <h3 class="h6 fw-bold mb-2">Managing and Measuring</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Tracks project quality, delivery across the software lifecycle, and measurable progress over time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">11</span>
+                  <h3 class="h6 fw-bold mb-2">Pages</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Enables users to create dedicated pages and groups, invite friends, and showcase or promote shared items.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">12</span>
+                  <h3 class="h6 fw-bold mb-2">Groups</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Lets users form and join groups, invite members, and collaborate or promote items within communities.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">13</span>
+                  <h3 class="h6 fw-bold mb-2">Games</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Supports interactive casual games inside social experiences to boost user engagement and time on platform.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 14 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">14</span>
+                  <h3 class="h6 fw-bold mb-2">User Last Seen</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Shows online presence and recent activity or visitor status when enabled by user privacy preferences.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 15 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">15</span>
+                  <h3 class="h6 fw-bold mb-2">Photo Album</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Allows users to organize and share photo albums in clean layouts with friends and connections.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 16 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">16</span>
+                  <h3 class="h6 fw-bold mb-2">Cover Picture</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Lets users dynamically update or remove their profile cover image anytime for a personalized look.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 17 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">17</span>
+                  <h3 class="h6 fw-bold mb-2">Profile Picture</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Provides flexible profile avatar updates and removal so users can keep their identity current.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 18 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">18</span>
+                  <h3 class="h6 fw-bold mb-2">User Privacy</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Gives users granular control over messaging, timeline posts, followers, follow approvals, and last-seen visibility.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 19 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">19</span>
+                  <h3 class="h6 fw-bold mb-2">User Profile Info</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Displays configurable profile details such as birthday, website, gender, social links, bio, and activity status.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 20 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">20</span>
+                  <h3 class="h6 fw-bold mb-2">Notifications</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Delivers timely alerts for interactions such as likes, reactions, comments, shares, and activity updates.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 21 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">21</span>
+                  <h3 class="h6 fw-bold mb-2">#Hashtags</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Highlights trending and related topic tags shared across posts so users can discover relevant discussions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 22 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">22</span>
+                  <h3 class="h6 fw-bold mb-2">@Mentions</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Lets members tag other users with @username in posts or messages to reference people directly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 23 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">23</span>
+                  <h3 class="h6 fw-bold mb-2">Post Publisher</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Supports publishing status updates, audio and video links, map locations, images, files, and emoji reactions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 24 -->
+          <div class="col-lg-4 col-md-12">
+            <div class="op-card">
+              <div class="op-card-body">
+                <div>
+                  <span class="op-step-badge">24</span>
+                  <h3 class="h6 fw-bold mb-2">Delete/Edit Posts</h3>
+                  <p class="text-muted small mb-0" style="line-height: 1.6;">
+                    Allows users to edit or delete their own posts while protecting content created by other members.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View All Services & Bottom CTA -->
+        <div class="op-cta-banner mt-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="op-eyebrow text-info">Build With OriPole</div>
+              <h2 class="h3 fw-bold mb-2 text-white">Need Scalable Data Services &amp; APIs?</h2>
+              <p class="mb-4" style="color: rgba(255,255,255,0.82);">
+                Explore all OriPole data, software, cloud hosting, AI automation, and web development services or request a tailored quote.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="services" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold">View All Services →</a>
+                <a href="contact" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-semibold">Get a Quote</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <img
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80"
+                alt="OriPole data engineering and platform architecture specialists"
+                class="op-cta-img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same structure as index.html, OriPole branding) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>hello@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 120 456 7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
+        <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
+        <span>
+          <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;
+          <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+          <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
+          <a href="refund-policy">Refund Policy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Matching index.html) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Search</h3>
+        <button type="button" class="modal-close" data-close-modal="searchModal">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="modal-input" placeholder="Search OriPole data services, schemas, APIs, cloud storage..." />
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS + script.js + Dropdown Click Toggle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll(".nav-item.has-dropdown").forEach(function (item) {
+        var btn = item.querySelector(".nav-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (other) {
+            if (other !== item) {
+              other.classList.remove("is-open");
+              var otherBtn = other.querySelector(".nav-trigger");
+              if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.toggle("is-open", !isOpen);
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".nav-item.has-dropdown")) {
+          document.querySelectorAll(".nav-item.has-dropdown.is-open").forEach(function (item) {
+            item.classList.remove("is-open");
+            var btn = item.querySelector(".nav-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
