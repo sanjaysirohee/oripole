@@ -456,12 +456,31 @@ h2 {
   padding: 28px;
   box-shadow: var(--shadow-card);
   border: 1px solid #f1f5f9;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.28s ease, color 0.28s ease,
+              transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.feature-card .arrow-link,
+.feature-card h3,
+.feature-card p {
+  transition: color 0.28s ease;
 }
 
 .feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(11, 25, 44, 0.12);
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0, 85, 255, 0.28);
+}
+
+.feature-card:hover h3,
+.feature-card:hover .arrow-link {
+  color: #ffffff;
+}
+
+.feature-card:hover p {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .feature-top {
@@ -478,7 +497,7 @@ h2 {
 .arrow-link {
   font-size: 1.35rem;
   color: var(--accent-blue);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.28s ease;
 }
 
 .arrow-link:hover {
@@ -655,12 +674,35 @@ h2 {
   color: var(--text-dark);
   border-radius: 16px;
   padding: 24px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.28s ease, color 0.28s ease,
+              transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.step-card h3,
+.step-card p,
+.step-card .step-num,
+.step-card .step-link {
+  transition: color 0.28s ease;
 }
 
 .step-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(11, 25, 44, 0.14);
+  background: var(--accent-blue);
+  color: #ffffff;
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0, 85, 255, 0.28);
+}
+
+.step-card:hover h3,
+.step-card:hover .step-link {
+  color: #ffffff;
+}
+
+.step-card:hover p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.step-card:hover .step-num {
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .step-card-blue {
@@ -820,12 +862,41 @@ h2 {
   text-align: center;
   background: #fff;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.28s ease, color 0.28s ease,
+              border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.pricing-card h3,
+.pricing-card .currency,
+.pricing-card .price-amount,
+.pricing-card .price-period,
+.pricing-card .pricing-features {
+  transition: color 0.28s ease;
 }
 
 .pricing-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(11, 25, 44, 0.1);
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(0, 85, 255, 0.28);
+}
+
+.pricing-card:hover h3,
+.pricing-card:hover .currency,
+.pricing-card:hover .price-amount {
+  color: #ffffff;
+}
+
+.pricing-card:hover .price-period,
+.pricing-card:hover .pricing-features {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.pricing-card:hover .btn-outline-dark {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--accent-blue);
 }
 
 .pricing-icon {
@@ -1475,6 +1546,20 @@ h2 {
   color: #94a3b8;
 }
 
+/* Scroll Slide / Reveal Animation */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .nav-pill {
@@ -1553,163 +1638,4 @@ h2 {
   .footer-top {
     grid-template-columns: 1fr;
   }
-
-
-  /* Scroll Slide / Reveal Animation */
-.reveal-item {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-item.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Feature Cards Blue Hover Highlight */
-.feature-card {
-  transition: background-color 0.28s ease, color 0.28s ease,
-              transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-}
-
-.feature-card .arrow-link,
-.feature-card h3,
-.feature-card p {
-  transition: color 0.28s ease;
-}
-
-.feature-card:hover {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-  color: #ffffff;
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(0, 85, 255, 0.28);
-}
-
-.feature-card:hover h3,
-.feature-card:hover .arrow-link {
-  color: #ffffff;
-}
-
-.feature-card:hover p {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Process / What We Do Cards Blue Hover Highlight */
-.step-card {
-  transition: background-color 0.28s ease, color 0.28s ease,
-              transform 0.28s ease, box-shadow 0.28s ease;
-}
-
-.step-card h3,
-.step-card p,
-.step-card .step-num,
-.step-card .step-link {
-  transition: color 0.28s ease;
-}
-
-.step-card:hover {
-  background: var(--accent-blue);
-  color: #ffffff;
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(0, 85, 255, 0.28);
-}
-
-.step-card:hover h3,
-.step-card:hover .step-link {
-  color: #ffffff;
-}
-
-.step-card:hover p {
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.step-card:hover .step-num {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-/* Pricing Cards Blue Hover Highlight */
-.pricing-card {
-  transition: background-color 0.28s ease, color 0.28s ease,
-              border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
-}
-
-.pricing-card h3,
-.pricing-card .currency,
-.pricing-card .price-amount,
-.pricing-card .price-period,
-.pricing-card .pricing-features {
-  transition: color 0.28s ease;
-}
-
-.pricing-card:hover {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-  color: #ffffff;
-  transform: translateY(-6px);
-  box-shadow: 0 18px 38px rgba(0, 85, 255, 0.28);
-}
-
-.pricing-card:hover h3,
-.pricing-card:hover .currency,
-.pricing-card:hover .price-amount {
-  color: #ffffff;
-}
-
-.pricing-card:hover .price-period,
-.pricing-card:hover .pricing-features {
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.pricing-card:hover .btn-outline-dark {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: var(--accent-blue);
-}
-
-.reveal-item {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal-item.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.feature-card:hover,
-.step-card:hover,
-.pricing-card:hover {
-  background-color: #0055ff;
-  border-color: #0055ff;
-  color: #ffffff;
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(0, 85, 255, 0.25);
-}
-
-.feature-card:hover h3,
-.feature-card:hover p,
-.feature-card:hover .arrow-link,
-.step-card:hover h3,
-.step-card:hover p,
-.step-card:hover .step-num,
-.step-card:hover .step-link,
-.pricing-card:hover h3,
-.pricing-card:hover p,
-.pricing-card:hover li,
-.pricing-card:hover .currency,
-.pricing-card:hover .price-amount,
-.pricing-card:hover .price-period {
-  color: #ffffff;
-}
-
-.pricing-card:hover .btn-outline-dark {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #0055ff;
-}
 }

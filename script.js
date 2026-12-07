@@ -51,6 +51,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  /* 1c. Redirect "Our Team" / #team-section links to clean /our-team route */
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+
+    const rawHref = (link.getAttribute("href") || "").trim();
+    const labelText = (link.textContent || "").trim().toLowerCase();
+
+    if (rawHref.endsWith("#team-section") || (labelText === "our team" && rawHref.includes("about"))) {
+      e.preventDefault();
+      window.location.href = "our-team";
+    }
+  });
+
   /* 2. Pricing Monthly / Yearly Switcher */
   const billingBtns = document.querySelectorAll(".toggle-btn");
   const priceAmounts = document.querySelectorAll(".price-amount");
@@ -188,10 +202,10 @@ document.addEventListener("DOMContentLoaded", () => {
       card.className = "team-card-wrap";
       card.innerHTML = `
         <div class="social-rail">
-          <a href="#team" aria-label="Share">🔗</a>
-          <a href="#team" aria-label="Facebook">f</a>
-          <a href="#team" aria-label="Twitter">𝕏</a>
-          <a href="#team" aria-label="Pinterest">𝒫</a>
+          <a href="our-team" aria-label="Share">🔗</a>
+          <a href="our-team" aria-label="Facebook">f</a>
+          <a href="our-team" aria-label="Twitter">𝕏</a>
+          <a href="our-team" aria-label="Pinterest">𝒫</a>
         </div>
         <div class="team-photo-box">
           <img src="${member.img}" alt="${member.name}" />
@@ -229,12 +243,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const searchableItems = [
     { label: "Our Services — What We Do & How We Work", href: "services#core-services" },
-    { label: "About Oripole — Consulting Approach & Team", href: "about#about-oripole" },
+    { label: "About Oripole — Consulting Approach", href: "about#about-oripole" },
+    { label: "Our Team — Leadership & Specialists", href: "our-team" },
     { label: "What We Do — Smart AI & Software Solutions", href: "#process" },
     { label: "Our Projects — Selected Work & Track Record", href: "projects#projects-showcase" },
     { label: "Flexible Plans (Starter, Growth, Enterprise)", href: "#pricing" },
     { label: "Client Reviews & Ratings", href: "#testimonials" },
-    { label: "Core Engineering & Automation Team", href: "#team" },
+    { label: "Core Engineering & Automation Team", href: "our-team" },
     { label: "Blog — Latest AI & Engineering Insights", href: "blog#blog-posts" },
     { label: "Contact Us — Get In Touch & Inquiry", href: "contact#contact-form-section" }
   ];
