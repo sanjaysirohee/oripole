@@ -704,26 +704,27 @@
                 Thank you! Your inquiry note has been recorded. For immediate assistance, you can also email <strong>hello@oripole.com</strong> or call <strong>+91 120 456 7890</strong>.
               </div>
 
-              <form id="oripoleContactForm" novalidate>
+              <form id="oripoleContactForm" action="form/submit.php" method="POST">
+                <input type="hidden" name="vpage_name" value="Contact Us" />
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label for="fullName" class="form-label">Your Name *</label>
-                    <input type="text" class="form-control" id="fullName" placeholder="Enter your name" required />
+                    <input type="text" class="form-control" id="fullName" name="name" placeholder="Enter your name" required />
                   </div>
 
                   <div class="col-md-6">
                     <label for="workEmail" class="form-label">Email Address *</label>
-                    <input type="email" class="form-control" id="workEmail" placeholder="you@company.com" required />
+                    <input type="email" class="form-control" id="workEmail" name="email" placeholder="you@company.com" required />
                   </div>
 
                   <div class="col-md-6">
-                    <label for="phoneNumber" class="form-label">Phone Number</label>
-                    <input type="tel" class="form-control" id="phoneNumber" placeholder="+91 98XXX XXXXX" />
+                    <label for="phoneNumber" class="form-label">Phone Number *</label>
+                    <input type="tel" class="form-control" id="phoneNumber" name="phone" placeholder="+91 98XXX XXXXX" required />
                   </div>
 
                   <div class="col-md-6">
                     <label for="serviceTopic" class="form-label">Service Required</label>
-                    <select class="form-select" id="serviceTopic">
+                    <select class="form-select" id="serviceTopic" name="subject">
                       <option value="Custom Web & Full-Stack Development" selected>Custom Web &amp; Full-Stack Development</option>
                       <option value="AI & Business Process Automation">AI &amp; Business Process Automation</option>
                       <option value="Mobile Apps & E-Commerce">Mobile Apps &amp; E-Commerce</option>
@@ -735,7 +736,7 @@
 
                   <div class="col-12">
                     <label for="projectMessage" class="form-label">Project Details *</label>
-                    <textarea class="form-control" id="projectMessage" rows="4" placeholder="Describe your goals, timeline, or current technical challenges..." required></textarea>
+                    <textarea class="form-control" id="projectMessage" name="message" rows="4" placeholder="Describe your goals, timeline, or current technical challenges..." required></textarea>
                   </div>
 
                   <div class="col-12 pt-2">
@@ -793,7 +794,6 @@
             <span class="op-logo-circle">
               <img src="img/Logo Oripole.png" alt="Oripole" />
             </span>
-            
           </a>
           <p>
             At Oripole, we build scalable web platforms, backend systems, automation workflows, and quality-driven digital solutions for modern businesses.
@@ -904,18 +904,17 @@
       var contactForm = document.getElementById("oripoleContactForm");
       var contactAlert = document.getElementById("contactAlert");
 
+      if (window.location.search.indexOf("submitted=1") !== -1 && contactAlert) {
+        contactAlert.classList.remove("d-none");
+        contactAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
       if (contactForm) {
         contactForm.addEventListener("submit", function (e) {
-          e.preventDefault();
           if (!contactForm.checkValidity()) {
+            e.preventDefault();
             contactForm.reportValidity();
-            return;
           }
-          if (contactAlert) {
-            contactAlert.classList.remove("d-none");
-            contactAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-          contactForm.reset();
         });
       }
     })();
