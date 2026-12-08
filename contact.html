@@ -286,6 +286,52 @@
       box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.12);
     }
 
+    .op-captcha-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .op-captcha-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      min-width: 120px;
+      padding: 0 14px;
+      background-color: var(--oripole-surface);
+      border: 1px solid #d8dee9;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--oripole-text);
+      user-select: none;
+    }
+
+    .op-captcha-refresh {
+      height: 44px;
+      width: 44px;
+      border-radius: 8px;
+      border: 1px solid #d8dee9;
+      background: var(--oripole-surface);
+      color: var(--oripole-text);
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .op-captcha-refresh:hover {
+      background: var(--oripole-blue);
+      color: #ffffff;
+      border-color: var(--oripole-blue);
+    }
+
     .btn-op-submit {
       background-color: var(--oripole-blue);
       color: #ffffff;
@@ -603,7 +649,7 @@
 
         <a href="#contact-form-section" class="btn-pill-blue">Get a quote</a>
 
-        <a href="tel:+05564896448" class="phone-box">
+        <a href="tel:+917292001010" class="phone-box">
           <span class="phone-circle" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -611,7 +657,7 @@
           </span>
           <span class="phone-meta">
             <small>Call for help</small>
-            <strong>(+055) 6489 6448</strong>
+            <strong>(+91) 72920 01010</strong>
           </span>
         </a>
 
@@ -667,7 +713,7 @@
                 </svg>
               </div>
               <h3>Email Address</h3>
-              <p><a href="mailto:hello@oripole.com">hello@oripole.com</a><br />Project inquiries, proposals &amp; support</p>
+              <p><a href="mailto:info@oripole.com">info@oripole.com</a><br />Project inquiries, proposals &amp; support</p>
             </div>
           </div>
 
@@ -679,7 +725,7 @@
                 </svg>
               </div>
               <h3>Phone &amp; Support</h3>
-              <p><a href="tel:+911204567890">+91 120 456 7890</a><br />Direct consultation &amp; client desk</p>
+              <p><a href="tel:+917292001010">+91 72920 01010</a><br />Direct consultation &amp; client desk</p>
             </div>
           </div>
         </div>
@@ -701,7 +747,11 @@
               </p>
 
               <div id="contactAlert" class="alert alert-success d-none mb-4" role="alert">
-                Thank you! Your inquiry note has been recorded. For immediate assistance, you can also email <strong>hello@oripole.com</strong> or call <strong>+91 120 456 7890</strong>.
+                Thank you! Your inquiry note has been recorded. For immediate assistance, you can also email <strong>info@oripole.com</strong> or call <strong>+91 72920 01010</strong>.
+              </div>
+
+              <div id="captchaErrorAlert" class="alert alert-danger d-none mb-4" role="alert">
+                Invalid Security Check answer. Please solve the math question correctly and try again.
               </div>
 
               <form id="oripoleContactForm" action="form/submit.php" method="POST">
@@ -737,6 +787,16 @@
                   <div class="col-12">
                     <label for="projectMessage" class="form-label">Project Details *</label>
                     <textarea class="form-control" id="projectMessage" name="message" rows="4" placeholder="Describe your goals, timeline, or current technical challenges..." required></textarea>
+                  </div>
+
+                  <!-- Security Check CAPTCHA -->
+                  <div class="col-12">
+                    <label for="captchaAns" class="form-label">Security Check *</label>
+                    <div class="op-captcha-wrap">
+                      <span id="captchaText" class="op-captcha-box">Loading...</span>
+                      <button type="button" class="op-captcha-refresh" id="refreshCaptchaBtn" title="Refresh Captcha" aria-label="Refresh Captcha">&#8635;</button>
+                      <input type="number" class="form-control" id="captchaAns" name="captcha_ans" placeholder="Enter answer" required style="max-width: 170px;" />
+                    </div>
                   </div>
 
                   <div class="col-12 pt-2">
@@ -775,8 +835,8 @@
 
               <div class="pt-4 mt-4 border-top border-secondary">
                 <div class="small text-white-50 mb-1">Direct Contact</div>
-                <div class="fw-semibold mb-1"><a href="mailto:hello@oripole.com" class="text-white">hello@oripole.com</a></div>
-                <div class="fw-semibold"><a href="tel:+911204567890" class="text-white">+91 120 456 7890</a></div>
+                <div class="fw-semibold mb-1"><a href="mailto:info@oripole.com" class="text-white">info@oripole.com</a></div>
+                <div class="fw-semibold"><a href="tel:+917292001010" class="text-white">+91 72920 01010</a></div>
               </div>
             </div>
           </div>
@@ -799,8 +859,8 @@
             At Oripole, we build scalable web platforms, backend systems, automation workflows, and quality-driven digital solutions for modern businesses.
           </p>
           <p class="mb-1"><strong>Address:</strong> Sector 62, Noida, Uttar Pradesh, IN</p>
-          <p class="mb-1"><strong>Email:</strong> hello@oripole.com</p>
-          <p class="mb-1"><strong>Phone:</strong> +91 120 456 7890</p>
+          <p class="mb-1"><strong>Email:</strong> <a href="mailto:info@oripole.com">info@oripole.com</a></p>
+          <p class="mb-1"><strong>Phone:</strong> <a href="tel:+917292001010">+91 72920 01010</a></p>
           <p class="mb-0"><strong>Hours:</strong> Mon – Sat: 9:00 am – 6:30 pm,<br />Sunday: Closed</p>
         </div>
 
@@ -903,10 +963,35 @@
 
       var contactForm = document.getElementById("oripoleContactForm");
       var contactAlert = document.getElementById("contactAlert");
+      var captchaErrorAlert = document.getElementById("captchaErrorAlert");
+      var captchaText = document.getElementById("captchaText");
+      var refreshCaptchaBtn = document.getElementById("refreshCaptchaBtn");
+
+      function loadCaptcha() {
+        if (!captchaText) return;
+        fetch("form/captcha.php?t=" + Date.now(), { credentials: "same-origin" })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            captchaText.textContent = data.question || "2 + 3 = ?";
+          })
+          .catch(function () {
+            captchaText.textContent = "Reload page";
+          });
+      }
+
+      loadCaptcha();
+      if (refreshCaptchaBtn) {
+        refreshCaptchaBtn.addEventListener("click", loadCaptcha);
+      }
 
       if (window.location.search.indexOf("submitted=1") !== -1 && contactAlert) {
         contactAlert.classList.remove("d-none");
         contactAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      if (window.location.search.indexOf("captcha_error=1") !== -1 && captchaErrorAlert) {
+        captchaErrorAlert.classList.remove("d-none");
+        captchaErrorAlert.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
       if (contactForm) {
