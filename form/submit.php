@@ -1,5 +1,12 @@
 <?php
-session_start();
+ini_set('display_errors', '0');
+error_reporting(E_ALL);
+ini_set('log_errors', '1');
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once __DIR__ . '/config.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -45,102 +52,130 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->close();
     $conn->close();
 
-    // 2. PHPMailer Settings
-    $smtpHost     = 'mail.oripole.com';
-    $smtpUser     = 'emails@oripole.com';
+    // 2. PHPMailer Helper (Primary: mail.oripole.com:587 STARTTLS, Fallback: 103.133.214.192 & Port 465)
+    $smtpHosts    = ['mail.oripole.com', '103.133.214.192'];
+    $smtpUser     = 'info@oripole.com';
     $smtpPass     = 'IndiaOP@121';
     $adminEmail   = 'info@oripole.com';
     $isValidEmail = filter_var($email, FILTER_VALIDATE_EMAIL);
 
+    $sendSmtpMail = function ($toEmail, $toName, $mailSubject, $mailBody, $replyToEmail = '', $replyToName = '') use ($smtpHosts, $smtpUser, $smtpPass) {
+        $transports = [
+            ['secure' => PHPMailer::ENCRYPTION_STARTTLS, 'port' => 587],
+            ['secure' => PHPMailer::ENCRYPTION_SMTPS,    'port' => 465]
+        ];
+
+        foreach ($smtpHosts as $host) {
+            foreach ($transports as $t) {
+                $mailer = new PHPMailer(true);
+                try {
+                    $mailer->isSMTP();
+                    $mailer->Host        = $host;
+                    $mailer->SMTPAuth    = true;
+                    $mailer->Username    = $smtpUser;
+                    $mailer->Password    = $smtpPass;
+                    $mailer->SMTPSecure  = $t['secure'];
+                    $mailer->Port        = $t['port'];
+                    $mailer->Timeout     = 10;
+                    $mailer->CharSet     = 'UTF-8';
+                    $mailer->SMTPOptions = [
+                        'ssl' => [
+                            'verify_peer'       => false,
+                            'verify_peer_name'  => false,
+                            'allow_self_signed' => true
+                        ]
+                    ];
+
+                    $mailer->setFrom($smtpUser, 'OriPole');
+                    $mailer->addAddress($toEmail, $toName);
+                    if ($replyToEmail !== '') {
+                        $mailer->addReplyTo($replyToEmail, $replyToName);
+                    }
+
+                    $mailer->isHTML(true);
+                    $mailer->Subject = $mailSubject;
+                    $mailer->Body    = $mailBody;
+                    $mailer->send();
+                    return true;
+                } catch (Exception $e) {
+                    error_log("OriPole SMTP failed ({$host}:{$t['port']}): " . $mailer->ErrorInfo);
+                }
+            }
+        }
+        return false;
+    };
+
     // 2A. Admin ko Email Notification
-    $mail = new PHPMailer(true);
-    try {
-        $mail->isSMTP();
-        $mail->Host       = $smtpHost;
-        $mail->SMTPAuth   = true;
-        $mail->Username   = $smtpUser;
-        $mail->Password   = $smtpPass;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = 587;
-        $mail->Timeout    = 15;
+    $adminBody = "
+        <h3>" . htmlspecialchars($fullName) . " has a Query</h3>
+        <p><b>Name:</b> " . htmlspecialchars($fullName) . "</p>
+        <p><b>Email:</b> " . htmlspecialchars($email) . "</p>
+        <p><b>Phone:</b> " . htmlspecialchars($countryCode . ' ' . $phone) . "</p>
+        <p><b>Service Required:</b> " . htmlspecialchars($subject) . "</p>
+        <p><b>Source Page:</b> " . htmlspecialchars($pagename) . "</p>
+        <p><b>Message from " . htmlspecialchars($fullName) . ":</b><br>" . nl2br(htmlspecialchars($message)) . "</p>
+    ";
+    $adminMailSent = $sendSmtpMail(
+        $adminEmail,
+        'OriPole Admin',
+        "New OriPole Inquiry: " . $subject,
+        $adminBody,
+        $isValidEmail ? $email : '',
+        $fullName
+    );
 
-        $mail->setFrom($smtpUser, 'OriPole Website');
-        $mail->addAddress($adminEmail, 'OriPole Admin');
-        if ($isValidEmail) {
-            $mail->addReplyTo($email, $fullName);
-        }
-
-        $mail->isHTML(true);
-        $mail->Subject = "New OriPole Inquiry: " . $subject;
-        $mail->Body    = "
-            <h3>" . htmlspecialchars($fullName) . " has a Query</h3>
-            <p><b>Name:</b> " . htmlspecialchars($fullName) . "</p>
-            <p><b>Email:</b> " . htmlspecialchars($email) . "</p>
-            <p><b>Phone:</b> " . htmlspecialchars($countryCode . ' ' . $phone) . "</p>
-            <p><b>Service Required:</b> " . htmlspecialchars($subject) . "</p>
-            <p><b>Source Page:</b> " . htmlspecialchars($pagename) . "</p>
-            <p><b>Message from " . htmlspecialchars($fullName) . ":</b><br>" . nl2br(htmlspecialchars($message)) . "</p>
-        ";
-        $mail->send();
-    } catch (Exception $e) {
-        error_log("OriPole Admin Mailer Error: " . $mail->ErrorInfo);
-    }
-
-    // 2B. User ko Confirmation Email
+    // 2B. Client ko Confirmation Email
+    $userMailSent = true;
     if ($isValidEmail) {
-        $userMail = new PHPMailer(true);
-        try {
-            $userMail->isSMTP();
-            $userMail->Host       = $smtpHost;
-            $userMail->SMTPAuth   = true;
-            $userMail->Username   = $smtpUser;
-            $userMail->Password   = $smtpPass;
-            $userMail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $userMail->Port       = 587;
-            $userMail->Timeout    = 15;
-
-            $userMail->setFrom($smtpUser, 'OriPole');
-            $userMail->addAddress($email, $fullName);
-
-            $userMail->isHTML(true);
-            $userMail->Subject = "Thank you for contacting OriPole";
-            $userMail->Body    = "
-                <p>Dear <b>" . htmlspecialchars($fullName) . "</b>,</p>
-                <p>Thank you for reaching out to <b>OriPole</b> regarding <b>" . htmlspecialchars($subject) . "</b>. We have received your inquiry and our team will get back to you shortly.</p>
-                <p>Best Regards,<br><b>OriPole Engineering &amp; Consulting</b></p>
-            ";
-            $userMail->send();
-        } catch (Exception $e) {
-            error_log("OriPole User Mailer Error: " . $userMail->ErrorInfo);
-        }
+        $userBody = "
+            <p>Dear <b>" . htmlspecialchars($fullName) . "</b>,</p>
+            <p>Thank you for reaching out to <b>OriPole</b> regarding <b>" . htmlspecialchars($subject) . "</b>. We have received your inquiry and our team will get back to you shortly.</p>
+            <p><b>Your Inquiry Summary:</b><br>" . nl2br(htmlspecialchars($message)) . "</p>
+            <p>Best Regards,<br><b>OriPole Engineering &amp; Consulting</b></p>
+        ";
+        $userMailSent = $sendSmtpMail(
+            $email,
+            $fullName,
+            "Thank you for contacting OriPole",
+            $userBody
+        );
     }
 
-    // 3. Flowpilot WhatsApp Delivery
+    // 3. Flowpilot WhatsApp Delivery (Admin + Client)
     $adminRecipientNumber = '917292001010';
-    $userRecipientNumber  = ltrim(preg_replace('/\D+/', '', $phone), '0');
-    if (strlen($userRecipientNumber) === 10) {
-        $userRecipientNumber = '91' . $userRecipientNumber;
+    $cleanCode            = preg_replace('/\D+/', '', $countryCode);
+    $cleanPhone           = ltrim(preg_replace('/\D+/', '', $phone), '0');
+
+    if ($cleanPhone === '') {
+        $userRecipientNumber = '';
+    } elseif (strlen($cleanPhone) === 10) {
+        $userRecipientNumber = ($cleanCode !== '' ? $cleanCode : '91') . $cleanPhone;
+    } else {
+        $userRecipientNumber = $cleanPhone;
     }
 
     $adminwhatsappText = "🚨 New OriPole Contact Inquiry:\n👤 Name: " . $fullName
         . "\n📧 Email: " . $email
         . "\n📱 Phone: " . $countryCode . " " . $phone
         . "\n📝 Service: " . $subject
+        . "\n📄 Page: " . $pagename
         . "\n💬 Message: " . $message;
 
-    $userwhatsappText = "Hi " . $fullName . ", thank you for contacting OriPole! We have received your inquiry regarding " . $subject . " and will get back to you soon.";
+    $userwhatsappText = "Hi " . $fullName . ", thank you for contacting OriPole! We have received your inquiry regarding " . $subject . " and our team will get back to you soon.";
 
     $whatsappMessages = [
         ['recipient' => 'admin', 'to' => $adminRecipientNumber, 'text' => $adminwhatsappText],
         ['recipient' => 'user',  'to' => $userRecipientNumber,  'text' => $userwhatsappText]
     ];
 
-    $apiKey = getenv('FLOWPILOT_API_KEY') ?: 'wsk_SCGPhnWyBZvwgZ0IxBO9z4PEJpPbHKs4Ayfi7Vad';
+    $apiKey = 'wsk_gwYsPspdthF4WmbECvnW0p8fdeC0YgGtnxQ93tpd';
     $url    = 'https://crm.flowpilot.in.net/api/v1/messages';
+    $whatsappDeliveryFailed = false;
 
-    if ($apiKey !== '' && function_exists('curl_init')) {
+    if (function_exists('curl_init')) {
         foreach ($whatsappMessages as $whatsappMessage) {
             if ($whatsappMessage['to'] === '') {
+                $whatsappDeliveryFailed = true;
                 continue;
             }
 
@@ -151,11 +186,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             if ($payload === false) {
+                $whatsappDeliveryFailed = true;
                 continue;
             }
 
             $ch = curl_init($url);
             if ($ch === false) {
+                $whatsappDeliveryFailed = true;
                 continue;
             }
 
@@ -178,14 +215,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             curl_close($ch);
 
             if ($response === false || $httpCode < 200 || $httpCode >= 300) {
-                $errorDetail = $response === false ? $curlError : 'HTTP ' . $httpCode;
-                error_log('Flowpilot WhatsApp delivery failed for ' . $whatsappMessage['recipient'] . ': ' . $errorDetail);
+                $errorDetail = $response === false ? $curlError : 'HTTP ' . $httpCode . ' | ' . $response;
+                error_log('OriPole Flowpilot WhatsApp failed for ' . $whatsappMessage['recipient'] . ': ' . $errorDetail);
+                $whatsappDeliveryFailed = true;
             }
         }
+    } else {
+        error_log('OriPole Flowpilot WhatsApp failed: cURL not enabled.');
+        $whatsappDeliveryFailed = true;
     }
 
     // 4. Success Redirect
-    header("Location: ../contact?submitted=1#contact-form-section");
+    $mailFailedFlag = (!$adminMailSent || !$userMailSent) ? "&mail_error=1" : "";
+    $waFailedFlag   = $whatsappDeliveryFailed ? "&wa_error=1" : "";
+    header("Location: ../contact?submitted=1" . $mailFailedFlag . $waFailedFlag . "#contact-form-section");
     exit();
 }
 ?>
