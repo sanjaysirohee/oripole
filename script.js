@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+function initOripoleScripts() {
   /* 1. Mobile Navigation Toggle */
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const navLinks = document.getElementById("navLinks");
@@ -309,6 +309,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       [searchModal, videoModal].forEach((m) => m && m.classList.remove("open"));
+      const qBackdrop = document.getElementById("opGlobalQuoteBackdrop");
+      if (qBackdrop) qBackdrop.classList.remove("is-open");
     }
   });
 
@@ -413,4 +415,351 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", revealInViewport, { passive: true });
     window.addEventListener("resize", revealInViewport, { passive: true });
   }
-});
+
+  /* 10. Global "Get a quote" Modal (Saves separately to quote_requests table via form/submit-quote.php) */
+  if (!document.getElementById("opGlobalQuoteBackdrop")) {
+    const qStyle = document.createElement("style");
+    qStyle.textContent = `
+      .op-q-backdrop{display:none;position:fixed;inset:0;background:rgba(9,13,22,.72);z-index:99999;align-items:center;justify-content:center;padding:16px;overflow-y:auto;backdrop-filter:blur(4px)}
+      .op-q-backdrop.is-open{display:flex}
+      .op-q-modal{background:#fff;color:#111827;width:100%;max-width:720px;border-radius:16px;padding:28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;margin:auto;font-family:"Rubik","Plus Jakarta Sans",sans-serif}
+      .op-q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+      .op-q-badge{display:inline-block;background:#0055ff;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+      .op-q-title{margin:0;font-size:22px;font-weight:800;color:#111827}
+      .op-q-close{background:#f3f4f6;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;color:#111827;display:inline-flex;align-items:center;justify-content:center}
+      .op-q-close:hover{background:#e5e7eb}
+      .op-q-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .op-q-full{grid-column:1 / -1}
+      @media(max-width:640px){.op-q-grid{grid-template-columns:1fr}}
+      .op-q-label{display:block;font-size:13px;font-weight:600;color:#111827;margin-bottom:5px}
+      .op-q-input,.op-q-select,.op-q-textarea{width:100%;border:1px solid #d8dee9;border-radius:8px;padding:10px 12px;font-size:14px;color:#111827;background:#fff;outline:none;box-sizing:border-box}
+      .op-q-input:focus,.op-q-select:focus,.op-q-textarea:focus{border-color:#0055ff;box-shadow:0 0 0 3px rgba(0,85,255,.12)}
+      .op-q-phone{display:flex;align-items:stretch;width:100%}
+      .op-q-phone select{flex:0 0 84px;max-width:84px;background:#f5f7fa;border:1px solid #d8dee9;border-right:0;border-radius:8px 0 0 8px;padding:0 6px;font-size:13px;font-weight:600;color:#111827}
+      .op-q-phone input{flex:1 1 auto;min-width:112px;border:1px solid #d8dee9;border-right:0;border-radius:0;padding:10px;font-size:14px;outline:none;color:#111827}
+      .op-q-phone button{flex:0 0 auto;background:#0055ff;color:#fff;border:1px solid #0055ff;border-radius:0 8px 8px 0;padding:0 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+      .op-q-phone button:disabled{opacity:.7;cursor:not-allowed}
+      .op-q-ms{position:relative}
+      .op-q-ms-trig{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #d8dee9;border-radius:8px;padding:10px 12px;font-size:13.5px;background:#fff;cursor:pointer;min-height:42px}
+      .op-q-ms-trig span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .op-q-ms-panel{display:none;position:absolute;top:calc(100% + 5px);left:0;width:100%;background:#fff;border:1px solid #d8dee9;border-radius:10px;padding:10px;z-index:100001;box-shadow:0 16px 32px rgba(15,23,42,.16)}
+      .op-q-ms.is-open .op-q-ms-panel{display:block}
+      .op-q-ms-list{max-height:175px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:4px}
+      .op-q-ms-list label{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 6px;border-radius:5px;cursor:pointer;margin:0;color:#111827}
+      .op-q-ms-list label:hover{background:#f5f7fa}
+      .op-q-cap{display:flex;align-items:center;gap:8px}
+      .op-q-cap-box{display:inline-flex;align-items:center;justify-content:center;height:42px;min-width:98px;padding:0 10px;background:#f5f7fa;border:1px solid #d8dee9;border-radius:8px;font-weight:700;font-size:14.5px;white-space:nowrap;color:#111827}
+      .op-q-cap-ref{height:42px;width:40px;border:1px solid #d8dee9;border-radius:8px;background:#f5f7fa;font-size:17px;font-weight:700;cursor:pointer;color:#111827}
+      .op-q-submit{background:#0055ff;color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:14.5px;font-weight:700;cursor:pointer}
+      .op-q-submit:hover{background:#003ec2}
+      .op-q-alert{padding:10px 14px;border-radius:8px;font-size:13.5px;margin-bottom:14px;display:none}
+      .op-q-alert.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+      .op-q-alert.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+    `;
+    document.head.appendChild(qStyle);
+
+    const qServices = [
+      "Custom Web & Full-Stack Development",
+      "AI & Business Process Automation",
+      "Agentic AI Services",
+      "Website Designing",
+      "Website Development",
+      "Mobile App Development",
+      "E-Commerce Website Development",
+      "Shopify Development",
+      "Multi Vendor Website Development",
+      "CMS Development",
+      "CRM Development",
+      "ERP Implementation",
+      "Software Development",
+      "QA & Test Automation",
+      "SEO Services",
+      "Digital Marketing & SMO",
+      "WhatsApp OTP Services",
+      "OTP SMS Gateway & Bulk SMS",
+      "RCS Message",
+      "Web Hosting & Domain Registration",
+      "IT Consulting & Maintenance"
+    ];
+
+    const qBackdrop = document.createElement("div");
+    qBackdrop.id = "opGlobalQuoteBackdrop";
+    qBackdrop.className = "op-q-backdrop";
+    qBackdrop.innerHTML = `
+      <div class="op-q-modal" role="dialog" aria-modal="true" aria-labelledby="opQModalTitle">
+        <div class="op-q-head">
+          <div>
+            <span class="op-q-badge">Instant Proposal</span>
+            <h3 class="op-q-title" id="opQModalTitle">Request a Custom Project Quote</h3>
+          </div>
+          <button type="button" class="op-q-close" id="opQCloseBtn" aria-label="Close">✕</button>
+        </div>
+        <div id="opQAlert" class="op-q-alert"></div>
+        <form id="opQForm">
+          <div class="op-q-grid">
+            <div>
+              <label class="op-q-label">Your Name *</label>
+              <input type="text" class="op-q-input" name="name" id="opQName" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label class="op-q-label">Email Address *</label>
+              <input type="email" class="op-q-input" name="email" placeholder="you@company.com" required />
+            </div>
+            <div>
+              <label class="op-q-label">Phone Number (WhatsApp) *</label>
+              <div class="op-q-phone">
+                <select name="countryCode" id="opQCode" aria-label="Country Code">
+                  <option value="+91" selected>+91 (IN)</option>
+                  <option value="+1">+1 (US/CA)</option>
+                  <option value="+44">+44 (UK)</option>
+                  <option value="+971">+971 (AE)</option>
+                  <option value="+61">+61 (AU)</option>
+                  <option value="+65">+65 (SG)</option>
+                  <option value="+966">+966 (SA)</option>
+                  <option value="+974">+974 (QA)</option>
+                  <option value="+968">+968 (OM)</option>
+                  <option value="+965">+965 (KW)</option>
+                  <option value="+973">+973 (BH)</option>
+                  <option value="+977">+977 (NP)</option>
+                  <option value="+880">+880 (BD)</option>
+                  <option value="+94">+94 (LK)</option>
+                  <option value="+60">+60 (MY)</option>
+                  <option value="+49">+49 (DE)</option>
+                  <option value="+33">+33 (FR)</option>
+                  <option value="+31">+31 (NL)</option>
+                  <option value="+41">+41 (CH)</option>
+                  <option value="+46">+46 (SE)</option>
+                  <option value="+81">+81 (JP)</option>
+                  <option value="+82">+82 (KR)</option>
+                  <option value="+27">+27 (ZA)</option>
+                  <option value="+234">+234 (NG)</option>
+                  <option value="+254">+254 (KE)</option>
+                  <option value="+55">+55 (BR)</option>
+                  <option value="+52">+52 (MX)</option>
+                </select>
+                <input type="tel" name="phone" id="opQPhone" inputmode="numeric" maxlength="15" placeholder="9876543210" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required />
+                <button type="button" id="opQSendOtp">Send OTP</button>
+              </div>
+              <div id="opQOtpStatus" style="font-size:12px;margin-top:4px;"></div>
+            </div>
+            <div>
+              <label class="op-q-label">WhatsApp OTP *</label>
+              <input type="text" class="op-q-input" name="whatsapp_otp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required />
+            </div>
+            <div>
+              <label class="op-q-label">Services Required *</label>
+              <input type="hidden" name="subject" id="opQServicesVal" value="Custom Web & Full-Stack Development" />
+              <div class="op-q-ms" id="opQMs">
+                <div class="op-q-ms-trig" id="opQMsTrig">
+                  <span id="opQMsText">Custom Web &amp; Full-Stack Development</span>
+                  <span>▾</span>
+                </div>
+                <div class="op-q-ms-panel">
+                  <div style="display:flex;gap:6px;">
+                    <input type="text" class="op-q-input" id="opQMsSearch" placeholder="Search services..." style="padding:6px 9px;font-size:13px;" />
+                    <button type="button" id="opQMsDone" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;">Done</button>
+                  </div>
+                  <div class="op-q-ms-list" id="opQMsList">
+                    ${qServices.map((s, idx) => `<label><input type="checkbox" value="${s}" ${idx === 0 ? "checked" : ""}> ${s}</label>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="op-q-label">Security Check *</label>
+              <div class="op-q-cap">
+                <span class="op-q-cap-box" id="opQCapText">...</span>
+                <button type="button" class="op-q-cap-ref" id="opQCapRef" title="Refresh">↻</button>
+                <input type="number" class="op-q-input" name="captcha_ans" placeholder="Ans" required style="max-width:85px;" />
+              </div>
+            </div>
+            <div class="op-q-full">
+              <label class="op-q-label">Project Scope &amp; Budget *</label>
+              <textarea class="op-q-textarea" name="message" rows="3" placeholder="Tell us about your project requirements, timeline, or estimated budget..." required></textarea>
+            </div>
+            <div class="op-q-full" style="display:flex;justify-content:flex-end;gap:10px;padding-top:4px;">
+              <button type="button" id="opQCancelBtn" style="background:#f3f4f6;border:none;border-radius:999px;padding:11px 22px;font-weight:600;cursor:pointer;color:#111827;">Cancel</button>
+              <button type="submit" class="op-q-submit" id="opQSubmitBtn">Submit Quote Request →</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(qBackdrop);
+
+    function loadQCaptcha() {
+      const box = document.getElementById("opQCapText");
+      if (!box) return;
+      fetch("form/captcha.php?t=" + Date.now(), { credentials: "same-origin" })
+        .then((r) => r.json())
+        .then((d) => { box.textContent = d.question || "2 + 3 = ?"; })
+        .catch(() => { box.textContent = "Reload"; });
+    }
+
+    function openQuoteModal() {
+      qBackdrop.classList.add("is-open");
+      if (navLinks) navLinks.classList.remove("active");
+      loadQCaptcha();
+    }
+
+    function closeQuoteModal() {
+      qBackdrop.classList.remove("is-open");
+    }
+
+    // Capture phase listener so "Get a quote" opens modal immediately without scrolling
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("a, button");
+      if (trigger) {
+        const txt = (trigger.textContent || "").trim().toLowerCase();
+        const href = (trigger.getAttribute("href") || "").toLowerCase();
+        if (txt === "get a quote" || href.includes("get-a-quote")) {
+          e.preventDefault();
+          e.stopPropagation();
+          openQuoteModal();
+          return;
+        }
+      }
+
+      if (e.target === qBackdrop) closeQuoteModal();
+      if (!e.target.closest("#opQMs")) {
+        document.getElementById("opQMs")?.classList.remove("is-open");
+      }
+    }, true);
+
+    document.getElementById("opQCloseBtn")?.addEventListener("click", closeQuoteModal);
+    document.getElementById("opQCancelBtn")?.addEventListener("click", closeQuoteModal);
+    document.getElementById("opQCapRef")?.addEventListener("click", loadQCaptcha);
+
+    const qMs = document.getElementById("opQMs");
+    document.getElementById("opQMsTrig")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      qMs?.classList.toggle("is-open");
+    });
+    document.getElementById("opQMsDone")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      qMs?.classList.remove("is-open");
+    });
+    document.getElementById("opQMsList")?.addEventListener("change", function () {
+      const checked = Array.from(this.querySelectorAll("input:checked")).map((c) => c.value);
+      document.getElementById("opQServicesVal").value = checked.join(", ");
+      document.getElementById("opQMsText").textContent = checked.length
+        ? (checked.length === 1 ? checked[0] : `${checked.length} selected (${checked.join(", ")})`)
+        : "Select services";
+    });
+    document.getElementById("opQMsSearch")?.addEventListener("input", function () {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll("#opQMsList label").forEach((lbl) => {
+        lbl.style.display = lbl.textContent.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    });
+
+    document.getElementById("opQSendOtp")?.addEventListener("click", function () {
+      const btn = this;
+      const status = document.getElementById("opQOtpStatus");
+      const phone = document.getElementById("opQPhone").value.trim();
+      const code = document.getElementById("opQCode").value;
+      const name = document.getElementById("opQName").value.trim();
+
+      if (phone.length < 7) {
+        status.style.color = "#dc2626";
+        status.textContent = "Please enter a valid WhatsApp number first.";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      status.style.color = "#4b5563";
+      status.textContent = "Sending OTP to WhatsApp...";
+
+      fetch("form/send-otp.php", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ countryCode: code, phone: phone, name: name }).toString()
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.status === "success") {
+            status.style.color = "#16a34a";
+            status.textContent = d.message;
+            let sec = 30;
+            const timer = setInterval(() => {
+              sec--;
+              if (sec <= 0) {
+                clearInterval(timer);
+                btn.disabled = false;
+                btn.textContent = "Resend OTP";
+              } else {
+                btn.textContent = `Resend (${sec}s)`;
+              }
+            }, 1000);
+          } else {
+            status.style.color = "#dc2626";
+            status.textContent = d.message || "Failed to send OTP.";
+            btn.disabled = false;
+            btn.textContent = "Send OTP";
+          }
+        })
+        .catch(() => {
+          status.style.color = "#dc2626";
+          status.textContent = "Network error while sending OTP.";
+          btn.disabled = false;
+          btn.textContent = "Send OTP";
+        });
+    });
+
+    document.getElementById("opQForm")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const form = this;
+      const alertBox = document.getElementById("opQAlert");
+      const submitBtn = document.getElementById("opQSubmitBtn");
+      const servicesVal = document.getElementById("opQServicesVal").value.trim();
+
+      if (!servicesVal) {
+        qMs?.classList.add("is-open");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      alertBox.className = "op-q-alert";
+
+      const fd = new URLSearchParams(new FormData(form));
+      fd.append("vpage_name", `${document.title} (${window.location.pathname})`);
+
+      fetch("form/submit-quote.php", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: fd.toString()
+      })
+        .then((r) => r.json())
+        .then((res) => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Quote Request →";
+          if (res.status === "success") {
+            alertBox.className = "op-q-alert ok";
+            alertBox.textContent = res.message;
+            form.reset();
+            document.getElementById("opQOtpStatus").textContent = "";
+            loadQCaptcha();
+          } else {
+            alertBox.className = "op-q-alert err";
+            alertBox.textContent = res.message || "Something went wrong.";
+            loadQCaptcha();
+          }
+        })
+        .catch(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Quote Request →";
+          alertBox.className = "op-q-alert err";
+          alertBox.textContent = "Network error. Please try again.";
+        });
+    });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initOripoleScripts);
+} else {
+  initOripoleScripts();
+}

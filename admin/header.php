@@ -107,6 +107,7 @@ if (!isset($_SESSION['isloginur'])) {
                             </a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a href="contact-queries.php">List Contact</a></li>
+                                <li><a href="quote-queries.php">List Quote</a></li>
                                 <li><a href="career-queries.php">List Career</a></li>
                                 <li><a href="subscriber-queries.php">List Subscriber</a></li>
                             </ul>
