@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 include_once('config.php');
 include_once('database/connectdb.php');
 
@@ -46,6 +46,8 @@ if (!isset($_SESSION['isloginur'])) {
             padding-left: 0 !important;
         }
     </style>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="shortcut icon" type="image/png" href="/favicon-48x48.png">
 </head>
 
 <body class="skin-megna fixed-layout">
