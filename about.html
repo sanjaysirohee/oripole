@@ -1241,61 +1241,71 @@
     </section>
   </main>
 
-  <!-- Dark Navy Footer -->
-  <footer class="op-footer" id="footer-oripole">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-3 col-md-6">
-          <a class="d-inline-flex align-items-center gap-2 text-white fw-bold fs-4 mb-3" href="./">
-            <img src="img/Logo Oripole.png" alt="OriPole" class="brand-logo" style="max-height: 40px;" />
-          </a>
-          <p>At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.</p>
-          <p class="mb-1"><strong>Address:</strong> Sector 62, Noida, Uttar Pradesh, IN</p>
-          <p class="mb-1"><strong>Email:</strong> info@oripole.com</p>
-          <p class="mb-1"><strong>Phone:</strong> +91 72920 01010</p>
-          <p class="mb-0"><strong>Hours:</strong> Mon – Sat: 9:00 am – 6:00 pm,<br />Sunday: Closed</p>
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-          <h4>Menu</h4>
-          <ul class="op-footer-links">
-            <li><a href="about">About Us</a></li>
-            <li><a href="#core-values">Core Values</a></li>
-            <li><a href="#team-section">Our Team</a></li>
-            <li><a href="blog">Insights &amp; Blog</a></li>
-            <li><a href="contact">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-          <h4>Useful Link</h4>
-          <ul class="op-footer-links">
-            <li><a href="#about-oripole">Consulting Approach</a></li>
-            <li><a href="#team-section">Technology &amp; Partners</a></li>
-            <li><a href="#faq-section">FAQs &amp; QA</a></li>
-            <li><a href="projects">Projects</a></li>
-            <li><a href="./">Home</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-          <h4>Subscribe Newsletter</h4>
-          <p>Provide your email to stay updated with engineering notes and OriPole releases.</p>
-          <form class="op-newsletter-box mb-3" onsubmit="event.preventDefault(); this.reset();">
-            <input type="email" class="form-control" placeholder="Enter your email" required />
-            <button type="submit" aria-label="Subscribe">&rarr;</button>
-          </form>
-          <div class="small fw-semibold text-white mb-2">Social Profile</div>
-          <div class="d-flex gap-3">
-            <a href="https://www.linkedin.com/in/abhaysingh-dev" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/AbhayKumarSingh-cyber" target="_blank" rel="noopener">GitHub</a>
-            <a href="#">X</a>
-            <a href="#">Instagram</a>
-          </div>
+  <footer class="site-footer" id="footer">
+    <div class="container footer-top">
+      <div class="footer-brand-col">
+        <a href="./" class="brand brand-logo-wrap" aria-label="OriPole Home">
+          <img src="img/Logo Oripole.png" alt="OriPole - Origin of Innovation" class="brand-logo" />
+        </a>
+        <p>
+          At OriPole, we build innovative software, AI-powered solutions, websites, mobile apps, and business automation systems designed to solve real business challenges.
+        </p>
+        <div class="social-row">
+          <a href="#footer" aria-label="LinkedIn">in</a>
+          <a href="#footer" aria-label="GitHub">GH</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
         </div>
       </div>
 
-      <div class="op-footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="about">About Us</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="our-team">Our Team</a></li>
+          <li><a href="technologies">Technology</a></li>
+          <li><a href="products">Products</a></li>
+          <li><a href="industries">Industries</a></li>
+          <li><a href="packages">Packages</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More &amp; Policies</h4>
+        <ul>
+          <li><a href="gallery">Gallery</a></li>
+          <li><a href="privacy-policy">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="disclaimer">Disclaimer</a></li>
+          <li><a href="refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col" id="contact-support">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span class="contact-circle">✉</span>
+          <span>info@oripole.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">☎</span>
+          <span>+91 72920 01010</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-circle">📍</span>
+          <span>Sector 62, Noida, Uttar Pradesh, India</span>
+        </div>
+        <form class="mt-3 d-flex gap-2" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" class="form-control form-control-sm" placeholder="Provide your Email to stay updated" required />
+          <button type="submit" class="btn btn-primary btn-sm px-3">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner" style="flex-wrap: wrap; gap: 12px;">
         <span>Copyright &copy; OriPole 2026. All Rights Reserved.</span>
         <span>
           <a href="privacy-policy">Privacy Policy</a> &nbsp;|&nbsp;

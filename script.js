@@ -235,11 +235,23 @@ function initOripoleScripts() {
   /* 5. Search & Video Modals */
   const searchModal = document.getElementById("searchModal");
   const videoModal = document.getElementById("videoModal");
+  const overviewVideo = document.getElementById("oripoleOverviewVideo");
   const searchOpenBtn = document.getElementById("searchOpenBtn");
   const openVideoBtn = document.getElementById("openVideoBtn");
   const openVideoBannerBtn = document.getElementById("openVideoBannerBtn");
   const searchInput = document.getElementById("searchInput");
   const searchResults = document.getElementById("searchResults");
+
+  function stopOverviewVideo() {
+    if (!overviewVideo) return;
+    overviewVideo.pause();
+    overviewVideo.currentTime = 0;
+  }
+
+  function closeVideoModal() {
+    if (videoModal) videoModal.classList.remove("open");
+    stopOverviewVideo();
+  }
 
   const searchableItems = [
     { label: "Our Services — What We Do & How We Work", href: "services#core-services" },
@@ -287,46 +299,125 @@ function initOripoleScripts() {
 
   [openVideoBtn, openVideoBannerBtn].forEach((btn) => {
     if (btn && videoModal) {
-      btn.addEventListener("click", () => videoModal.classList.add("open"));
+      btn.addEventListener("click", () => {
+        videoModal.classList.add("open");
+        if (overviewVideo) {
+          overviewVideo.currentTime = 0;
+          overviewVideo.play().catch(() => {});
+        }
+      });
     }
   });
 
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.closeModal);
+      const targetId = btn.dataset.closeModal;
+      if (targetId === "videoModal") {
+        closeVideoModal();
+        return;
+      }
+      const target = document.getElementById(targetId);
       if (target) target.classList.remove("open");
     });
   });
 
-  [searchModal, videoModal].forEach((modal) => {
-    if (modal) {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("open");
-      });
-    }
-  });
+  if (searchModal) {
+    searchModal.addEventListener("click", (e) => {
+      if (e.target === searchModal) searchModal.classList.remove("open");
+    });
+  }
+
+  if (videoModal) {
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      [searchModal, videoModal].forEach((m) => m && m.classList.remove("open"));
+      if (searchModal) searchModal.classList.remove("open");
+      closeVideoModal();
       const qBackdrop = document.getElementById("opGlobalQuoteBackdrop");
       if (qBackdrop) qBackdrop.classList.remove("is-open");
     }
   });
 
-  /* 6. Newsletter Form */
-  const newsletterForm = document.getElementById("newsletterForm");
-  const newsletterEmail = document.getElementById("newsletterEmail");
+  /* 6. Newsletter Form (Home + Blog Digest) */
+  const newsletterCandidates = new Set();
+  const mainNewsletterForm = document.getElementById("newsletterForm");
+  if (mainNewsletterForm) newsletterCandidates.add(mainNewsletterForm);
 
-  if (newsletterForm && newsletterEmail) {
-    newsletterForm.addEventListener("submit", (e) => {
+  document.querySelectorAll("form").forEach((form) => {
+    if (form.id === "opQForm" || form.closest("#opGlobalQuoteBackdrop")) return;
+    const emailField = form.querySelector("input[type='email']");
+    const submitEl = form.querySelector("button[type='submit'], input[type='submit']");
+    const btnLabel = (submitEl?.textContent || submitEl?.value || "").trim().toLowerCase();
+    const fieldCount = form.querySelectorAll("input:not([type='hidden']), textarea, select").length;
+
+    if (
+      emailField &&
+      fieldCount === 1 &&
+      (form.classList.contains("newsletter-form") ||
+        form.hasAttribute("data-newsletter") ||
+        btnLabel === "join" ||
+        btnLabel === "subscribe")
+    ) {
+      newsletterCandidates.add(form);
+    }
+  });
+
+  newsletterCandidates.forEach((form) => {
+    if (form.dataset.opNewsletterBound === "1") return;
+    form.dataset.opNewsletterBound = "1";
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = newsletterEmail.value.trim();
+      e.stopImmediatePropagation();
+
+      const emailInput = form.querySelector("input[type='email']");
+      const submitBtn = form.querySelector("button[type='submit'], input[type='submit']");
+      const email = emailInput ? emailInput.value.trim() : "";
       if (!email) return;
-      alert(`Subscribed successfully: ${email}`);
-      newsletterForm.reset();
-    });
-  }
+
+      const isInputBtn = submitBtn && submitBtn.tagName === "INPUT";
+      const originalText = submitBtn ? (isInputBtn ? submitBtn.value : submitBtn.textContent) : "Subscribe";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        if (isInputBtn) submitBtn.value = "Sending...";
+        else submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        const body = new URLSearchParams({
+          email: email,
+          source_page: `${document.title} (${window.location.pathname})`
+        });
+
+        const response = await fetch("form/subscribe-newsletter.php", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+
+        const data = await response.json();
+        alert(data.message || `Subscribed successfully: ${email}`);
+
+        if (data.status === "success") {
+          form.reset();
+        }
+      } catch (err) {
+        alert("Network error while subscribing. Please try again.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (isInputBtn) submitBtn.value = originalText;
+          else submitBtn.textContent = originalText;
+        }
+      }
+    }, true);
+  });
 
   /* 7. Scroll To Top Button */
   const scrollTopBtn = document.getElementById("scrollTopBtn");

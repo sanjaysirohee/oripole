@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email       = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
     $countryCode = trim($_POST['countryCode'] ?? '+91');
     $phone       = trim($_POST['phone'] ?? '');
+    $userOtp     = trim($_POST['whatsapp_otp'] ?? '');
     $subject     = trim($_POST['subject'] ?? 'General Inquiry');
     $message     = trim($_POST['message'] ?? '');
     $pagename    = trim($_POST['vpage_name'] ?? 'Contact Us');
@@ -38,6 +39,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($fullName === '' || $email === '' || $phone === '' || $message === '') {
         die("<script>alert('Please fill all required fields.'); history.back();</script>");
     }
+
+    // Format International Phone Number
+    $cleanCode  = preg_replace('/\D+/', '', $countryCode);
+    $cleanPhone = ltrim(preg_replace('/\D+/', '', $phone), '0');
+    if ($cleanPhone === '') {
+        $userRecipientNumber = '';
+    } elseif (strlen($cleanPhone) === 10) {
+        $userRecipientNumber = ($cleanCode !== '' ? $cleanCode : '91') . $cleanPhone;
+    } else {
+        $userRecipientNumber = $cleanPhone;
+    }
+
+    // 0B. WhatsApp OTP Verification
+    $savedOtp      = $_SESSION['oripole_contact_otp'] ?? '';
+    $savedOtpPhone = $_SESSION['oripole_contact_otp_phone'] ?? '';
+    $savedOtpExp   = (int)($_SESSION['oripole_contact_otp_exp'] ?? 0);
+
+    if (
+        $userOtp === '' ||
+        $savedOtp === '' ||
+        time() > $savedOtpExp ||
+        !hash_equals((string)$savedOtp, (string)$userOtp) ||
+        $savedOtpPhone !== $userRecipientNumber
+    ) {
+        header("Location: ../contact?otp_error=1#contact-form-section");
+        exit();
+    }
+
+    // Clear used OTP from session
+    unset($_SESSION['oripole_contact_otp'], $_SESSION['oripole_contact_otp_phone'], $_SESSION['oripole_contact_otp_exp']);
 
     // 1. Database mein record save karein
     $stmt = $conn->prepare("INSERT INTO contact_table (full_name, email, countryCode, phone_number, subject, message, pagename, pageurl) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
@@ -52,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->close();
     $conn->close();
 
-    // 2. PHPMailer Helper (Primary: mail.oripole.com:587 STARTTLS, Fallback: 103.133.214.192 & Port 465)
+    // 2. PHPMailer Helper
     $smtpHosts    = ['mail.oripole.com', '103.133.214.192'];
     $smtpUser     = 'info@oripole.com';
     $smtpPass     = 'IndiaOP@121';
@@ -107,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 2A. Admin ko Email Notification
     $adminBody = "
-        <h3>" . htmlspecialchars($fullName) . " has a Query</h3>
+        <h3>" . htmlspecialchars($fullName) . " has a Query (WhatsApp Verified)</h3>
         <p><b>Name:</b> " . htmlspecialchars($fullName) . "</p>
         <p><b>Email:</b> " . htmlspecialchars($email) . "</p>
         <p><b>Phone:</b> " . htmlspecialchars($countryCode . ' ' . $phone) . "</p>
@@ -143,18 +174,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 3. Flowpilot WhatsApp Delivery (Admin + Client)
     $adminRecipientNumber = '917292001010';
-    $cleanCode            = preg_replace('/\D+/', '', $countryCode);
-    $cleanPhone           = ltrim(preg_replace('/\D+/', '', $phone), '0');
 
-    if ($cleanPhone === '') {
-        $userRecipientNumber = '';
-    } elseif (strlen($cleanPhone) === 10) {
-        $userRecipientNumber = ($cleanCode !== '' ? $cleanCode : '91') . $cleanPhone;
-    } else {
-        $userRecipientNumber = $cleanPhone;
-    }
-
-    $adminwhatsappText = "🚨 New OriPole Contact Inquiry:\n👤 Name: " . $fullName
+    $adminwhatsappText = "🚨 New OriPole Contact Inquiry (Verified):\n👤 Name: " . $fullName
         . "\n📧 Email: " . $email
         . "\n📱 Phone: " . $countryCode . " " . $phone
         . "\n📝 Service: " . $subject

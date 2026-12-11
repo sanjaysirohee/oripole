@@ -73,6 +73,28 @@
         gap: 2px 10px;
       }
     }
+
+    .op-video-wrap {
+      width: 100%;
+      background: #071327;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .op-video-player {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      background: #000000;
+    }
+
+    .op-video-caption {
+      padding: 12px 16px;
+      color: #e5e9f0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      background: #0b1933;
+    }
   </style>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="shortcut icon" type="image/png" href="/favicon-48x48.png">
@@ -923,7 +945,7 @@
           <a href="terms-and-conditions">Terms &amp; Conditions</a> &nbsp;|&nbsp;
           <a href="disclaimer">Disclaimer</a> &nbsp;|&nbsp;
           <a href="refund-policy">Refund Policy</a> &nbsp;|&nbsp;
-          Mon - Sat: 9:00 am � 6:00 pm
+          Mon - Sat: 9:00 am  6:00 pm
         </span>
       </div>
     </div>
@@ -951,9 +973,20 @@
         <h3>Oripole Automation Overview</h3>
         <button type="button" class="modal-close" data-close-modal="videoModal">✕</button>
       </div>
-      <div class="video-placeholder">
-        <p>▶ Automate Workflows, Support &amp; Growth</p>
-        <small>See how AI-powered automation, custom web &amp; mobile systems, and dedicated engineering streamline everyday business operations.</small>
+      <div class="op-video-wrap">
+        <video
+          id="oripoleOverviewVideo"
+          class="op-video-player"
+          controls
+          playsinline
+          preload="metadata"
+        >
+          <source src="./oripole-video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div class="op-video-caption">
+          See how AI-powered automation, custom web &amp; mobile systems, and dedicated engineering streamline everyday business operations.
+        </div>
       </div>
     </div>
   </div>
@@ -987,6 +1020,51 @@
             var btn = item.querySelector(".nav-trigger");
             if (btn) btn.setAttribute("aria-expanded", "false");
           });
+        }
+      });
+
+      var videoModal = document.getElementById("videoModal");
+      var overviewVideo = document.getElementById("oripoleOverviewVideo");
+
+      function playOverviewVideo() {
+        if (!overviewVideo) return;
+        overviewVideo.currentTime = 0;
+        var playPromise = overviewVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      }
+
+      function stopOverviewVideo() {
+        if (!overviewVideo) return;
+        overviewVideo.pause();
+        overviewVideo.currentTime = 0;
+      }
+
+      ["openVideoBtn", "openVideoBannerBtn"].forEach(function (btnId) {
+        var triggerBtn = document.getElementById(btnId);
+        if (triggerBtn) {
+          triggerBtn.addEventListener("click", function () {
+            setTimeout(playOverviewVideo, 80);
+          });
+        }
+      });
+
+      if (videoModal) {
+        videoModal.querySelectorAll("[data-close-modal='videoModal']").forEach(function (closeBtn) {
+          closeBtn.addEventListener("click", stopOverviewVideo);
+        });
+
+        videoModal.addEventListener("click", function (e) {
+          if (e.target === videoModal) {
+            stopOverviewVideo();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          stopOverviewVideo();
         }
       });
     })();
